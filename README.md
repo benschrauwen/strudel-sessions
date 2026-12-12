@@ -24,7 +24,36 @@ npm run dev
 
 Open [localhost on port 4173](http://127.0.0.1:4173/). Set `PORT` to choose another port. Run `npm run build` after edits and refresh the browser. The server reads the generated `dist/` directory.
 
-`npm test` rebuilds the site, compiles every synth, checks scheduled events and verifies that the homepage workers and studios produce the same synth definitions and note timings. Only build trusted song files. The build evaluates the scores as JavaScript.
+`npm test` rebuilds the site, compiles every synth, checks scheduled events and verifies that the homepage workers and studios use the same synth sources and note timings. It also checks the track knobs and Session mode clips. Only build trusted song files. The build evaluates the scores as JavaScript.
+
+## Play it with a MIDI controller
+
+Each track has knobs for its synths, such as cutoff, resonance, decay and accent for the 303. Drag a knob up or down, hold Shift for fine steps and double-click to reset. The middle position plays the sound in the score.
+
+1. Choose **MIDI learn** and allow MIDI access. Use Chrome, Edge or Firefox on localhost or HTTPS.
+2. Click a track knob or a **Live mix** fader.
+3. Turn a knob on the controller. It now drives that control.
+
+Repeat steps 2 and 3 for more controls, then press Escape. To remove one assignment, select the control in MIDI learn and press Delete. The browser saves assignments per song. The controller must send absolute control change (CC) messages.
+
+## Launch clips in Session mode
+
+Choose **Session** to play the song as looping clips. Each column is a track and each row is a bar. Click a clip to loop it until you start another clip in that track. Section names are beside the bar numbers. Click a name to scroll to the start of that section. Changes wait for the next bar. A playing clip is solid, and a waiting clip flashes. Click a bar number to launch the whole row, or an empty slot to stop that track. **Bars per clip** makes longer loops. Choose **Session** again to continue the song from the last clip.
+
+Double-click a clip to launch it as a one-shot. It starts on the next bar, plays once and then its track is silent. The other tracks keep playing. A one-shot shows **1×** on the page. On an APC, tap the pad twice within 0.4 seconds.
+
+With an Akai APC mini mk2 or APC Key 25 mk2 connected, the pads follow the page:
+
+| Control | Action |
+| --- | --- |
+| Pad | Launch a clip. Tap twice for a one-shot. Dim is available, solid is playing, flashing is next |
+| Scene button, right of the pads | Launch the whole row |
+| Track button, below the pads | Stop that track |
+| Shift + ▲ ▼ | Move one page |
+| Shift + ◀ ▶ | Move one row |
+| Shift + the lowest scene button, or **Stop all clips** on the Key 25 | Stop every clip |
+
+Keep the APC mini mk2 in its session view. Its drum and note modes do not launch clips. The first APC mini and Key 25 work too, with their fixed colors.
 
 ## Deploy on Vercel
 
@@ -39,6 +68,7 @@ With the Vercel CLI, run `vercel --target=preview` here for a preview and `verce
 - On the homepage, Play starts one Web Audio context. A worker evaluates the selected Strudel score and compiles the instruments. The player replaces the instruments and mixer when switching songs. Only the active session needs an audio engine.
 - The seek bar uses the overview graphic in `studio.html`. The playhead follows the live synthesis clock. Bleed the 303 uses three short synthesized speech samples as instrument inputs.
 - `vendor/` holds the browser runtime and compiler bundles. The homepage and studios load [SuperSonic](https://github.com/samaaron/supersonic) locally and use Web Audio. Start playback with a click. If the browser blocks AudioWorklet, SuperSonic generates short audio buffers live with the same WebAssembly processor.
+- `songs/<slug>/knobs.js` lists the synths and knobs for each track. `studio/` holds the code that all studios share for knobs, MIDI and Session mode. Each knob scales the values in the score through a control bus, so changes also reach notes that are already queued or playing.
 
 Feeling Good is maintained directly in `songs/feeling-good/` and skipped by the importer. To replace a song from a studio export, put the matching `.html` and `.strudel` files in one directory. The importer keeps the web player controls and styles. Save other edits before importing.
 
