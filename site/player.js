@@ -72,9 +72,7 @@ function select(index) {
   if (current === index && !audio.paused) audio.pause()
   else start(index)
 }
-tracks.forEach(({ button, link }, index) => {
-  // Relative HTML paths also allow opening an unpacked build from disk.
-  if (location.protocol.startsWith('http')) link.href = link.href.replace(/index\.html$/, '')
+tracks.forEach(({ button }, index) => {
   button.onclick = () => {
     opener = button
     continuous = false

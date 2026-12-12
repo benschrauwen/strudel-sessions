@@ -7,9 +7,8 @@ import { songs } from './songs.mjs'
 process.chdir(join(import.meta.dirname, '..'))
 
 const read = file => readFileSync(file, 'utf8')
-const url = (mime, file) => 'data:' + mime + ';base64,' + readFileSync(file).toString('base64')
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-const back = `<a class="all-sessions" href="../index.html">
+const back = `<a class="all-sessions" href="../">
   <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <path d="M17 10H3m6-6-6 6 6 6"/>
   </svg>All sessions</a>`
@@ -19,7 +18,6 @@ const navigation = `
 .all-sessions svg{color:var(--acid)}
 .top .engine{margin-left:auto}
 .top .all-sessions + .badge{border-left:1px solid var(--line);padding-left:20px}
-.downloads{display:flex;flex-wrap:wrap;gap:16px}
 @media(max-width:680px){.top .all-sessions + .badge{display:none}.top .engine{max-width:52%}}
 `
 
@@ -39,49 +37,29 @@ function buildSong(slug) {
   const preview = execFileSync(process.execPath, ['scripts/preview.mjs', src], { encoding: 'utf8' })
   const [, , notes] = JSON.parse(preview)
   const engine = join('vendor', runtime.engine)
-  const bridge = join(src, 'bridge.js')
-  const mp3 = join(src, 'mix.mp3')
-  const zip = join(src, 'source.zip')
   mkdirSync(dest, { recursive: true })
   cpSync(engine, join('dist', 'assets', runtime.engine))
-  for (const file of ['bridge.js', 'mix.mp3', 'source.zip', 'art.svg']) {
+  for (const file of ['bridge.js', 'mix.mp3', 'art.svg']) {
     cpSync(join(src, file), join(dest, file))
   }
 
-  for (const offline of [false, true]) {
-    const file = offline ? slug + '.html' : 'index.html'
-    const script = (path, src) => offline
-      ? '<script>' + read(path) + '</script>'
-      : '<script src="' + src + '"></script>'
-    const mix = offline ? url('audio/mpeg', mp3) : './mix.mp3'
-    const source = offline ? url('application/zip', zip) : './source.zip'
-    const icon = offline ? 'data:,' : '../assets/icon.svg'
-    const htmlLink = offline ? '' : '<a href="./' + slug + '.html" download>Download HTML</a>'
-    const mixLink = '<a id="download-mix" ' + (offline ? '' : 'href="./mix.mp3" ') + 'download="' + slug + '.mp3">MP3</a>'
-    const downloads = `<span class="downloads">${htmlLink}${mixLink}<a href="${source}" download="${slug}-source.zip">Source</a></span>`
-    // The synth compiler is also read as text by a worker. It must remain inline.
-    const scripts = [
-      script(engine, '../assets/' + runtime.engine),
-      script(bridge, './bridge.js'),
-      '<script type="text/plain" id="voice-bank">' + synths + '</script>',
-      '<script id="patch-compiler">' + compiler + '</script>',
-      '<script>' + bank + '</script>',
-      '<script type="application/json" id="trackPreview">' + preview + '</script>',
-      '<script>' + studio + (offline ? '\n;document.getElementById("warning").hidden=true\n' +
-        'document.getElementById("download-mix").href=document.getElementById("bounce").src\n' : '') + '</script>'
-    ].join('\n')
-    const values = {
-      ART: art, BACK: offline ? '' : back, SCORE: score, STYLE: theme,
-      ICON: '<link rel="icon" href="' + icon + '">', MIX: mix, DOWNLOADS: downloads, SCRIPTS: scripts
-    }
-    const html = template.replace(/@@([A-Z]+)@@/g, (_, key) => {
-      if (!(key in values)) throw Error('Unknown template field ' + key)
-      return values[key]
-    })
-    if (html.split('</script>').length !== 8) throw Error(slug + ' has an unexpected closing script tag')
-    // A standalone copy still has native playback if scripts cannot initialize.
-    writeFileSync(join(dest, file), offline ? html.replace('<div id="warning" hidden>', '<div id="warning">') : html)
-  }
+  // The synth compiler is also read as text by a worker. It must remain inline.
+  const scripts = [
+    '<script src="../assets/' + runtime.engine + '"></script>',
+    '<script src="./bridge.js"></script>',
+    '<script type="text/plain" id="voice-bank">' + synths + '</script>',
+    '<script id="patch-compiler">' + compiler + '</script>',
+    '<script>' + bank + '</script>',
+    '<script type="application/json" id="trackPreview">' + preview + '</script>',
+    '<script>' + studio + '</script>'
+  ].join('\n')
+  const values = { ART: art, BACK: back, SCORE: score, STYLE: theme, SCRIPTS: scripts }
+  const html = template.replace(/@@([A-Z]+)@@/g, (_, key) => {
+    if (!(key in values)) throw Error('Unknown template field ' + key)
+    return values[key]
+  })
+  if (html.split('</script>').length !== 8) throw Error(slug + ' has an unexpected closing script tag')
+  writeFileSync(join(dest, 'index.html'), html)
   console.log(slug + ' · ' + notes.length + ' scheduled notes')
 }
 

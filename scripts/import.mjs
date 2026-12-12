@@ -26,7 +26,6 @@ for (const slug of selected) {
   if (!Object.hasOwn(songs, slug)) throw Error('Unknown song ' + slug)
   const base = join(folder, songs[slug])
   const mix = readFileSync(base + '.mp3')
-  const archive = readFileSync(base + '-source.zip')
   let page = readFileSync(base + '.html', 'utf8')
   function extract(pattern, replacement) {
     const found = page.match(pattern)
@@ -57,20 +56,18 @@ for (const slug of selected) {
   if (score !== decoded) throw Error(slug + ' score and studio disagree')
   page = page.replace(/(<textarea id="code"[^>]*>)[\s\S]*?<\/textarea>/, '$1@@SCORE@@</textarea>')
     .replace(/<link rel="icon"[^>]*>/, '')
-    .replace('<title>', '@@ICON@@\n<title>')
+    .replace('<title>', '<link rel="icon" href="../assets/icon.svg">\n<title>')
     .replace('<div class="row top">', '<div class="row top">\n@@BACK@@')
-    .replace('src="' + songs[slug] + '.mp3"', 'src="@@MIX@@"')
+    .replace('src="' + songs[slug] + '.mp3"', 'src="./mix.mp3"')
     .replace(/(<a href="https:\/\/github.com\/samaaron\/supersonic">[^<]+<\/a>)[\s\S]*?<\/footer>/,
-      '$1</span>\n@@DOWNLOADS@@\n</footer>')
-  for (const token of ['BACK', 'MIX', 'DOWNLOADS', 'ICON']) {
-    if (!page.includes('@@' + token + '@@')) throw Error('Missing ' + token + ' in ' + slug)
-  }
+      '$1</span>\n</footer>')
+  if (!page.includes('@@BACK@@') || !page.includes('src="./mix.mp3"')) throw Error('Incomplete studio for ' + slug)
   const dir = join('songs', slug)
   mkdirSync(dir, { recursive: true })
   for (const [file, content] of Object.entries({
     'studio.html': page, 'style.css': style, 'art.svg': art, 'bridge.js': bridge,
     'score.strudel': score, 'synths.js': synths, 'studio.js': studio,
-    'mix.mp3': mix, 'source.zip': archive,
+    'mix.mp3': mix,
     'runtime.json': JSON.stringify(engineFiles, null, 2) + '\n'
   })) writeFileSync(join(dir, file), content)
   console.log('Imported', slug)

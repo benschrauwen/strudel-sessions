@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { songs } from './songs.mjs'
 
@@ -14,16 +14,15 @@ function checkStudio(slug) {
   const files = JSON.parse(song('runtime.json'))
   const engine = read('vendor/' + files.engine)
   const online = read(dist('index.html'))
-  const offline = read(dist(slug + '.html'))
   const check = (ok, detail) => assert(ok, slug + ' · ' + detail)
 
-  for (const name of ['bridge.js', 'mix.mp3', 'source.zip', 'art.svg']) {
+  for (const name of ['bridge.js', 'mix.mp3', 'art.svg']) {
     const data = readFileSync(dist(name))
     check(data.length && data.equals(readFileSync('songs/' + slug + '/' + name)), name)
   }
-  check(online.includes('href="../index.html"'), 'missing home link')
-  check(online.includes('href="./' + slug + '.html" download'), 'missing standalone link')
-  check(online.includes('href="./source.zip"'), 'missing source link')
+  check(online.includes('href="../"'), 'missing home link')
+  check(online.includes('href="../assets/icon.svg"'), 'missing icon')
+  check(!/<a\b[^>]*\sdownload\b|data:audio\/mpeg|source\.zip/i.test(online), 'unexpected download in the studio')
   check(/<audio[^>]+src="\.\/mix\.mp3"/.test(online), 'missing fallback mix')
   check(online.includes('src="./bridge.js"'), 'missing bridge')
   check(online.includes('src="../assets/' + files.engine + '"'), 'missing audio engine')
@@ -34,15 +33,12 @@ function checkStudio(slug) {
   const compiler = read('vendor/' + files.compiler)
   const preview = online.match(/<script[^>]+id="trackPreview">([\s\S]*?)<\/script>/)?.[1]
   check(preview, 'missing track preview')
-  for (const page of [online, offline]) {
-    check(!/@@[A-Z]+@@/.test(page), 'unresolved template field')
-    check(page.includes('>' + score + '</textarea>'), 'score differs from source')
-    check(page.includes('id="voice-bank">' + synths + '</script>'), 'synth bank differs from source')
-    check(page.includes('id="patch-compiler">' + compiler + '</script>'), 'compiler must be inline')
-    check(page.includes('id="trackPreview">' + preview + '</script>'), 'track previews disagree')
-    check(page.includes(song('studio.js')), 'missing studio controls')
-    check(page.includes(read('vendor/' + files.bank)), 'missing synth bank loader')
-  }
+  check(!/@@[A-Z]+@@/.test(online), 'unresolved template field')
+  check(online.includes('>' + score + '</textarea>'), 'score differs from source')
+  check(online.includes('id="voice-bank">' + synths + '</script>'), 'synth bank differs from source')
+  check(online.includes('id="patch-compiler">' + compiler + '</script>'), 'compiler must be inline')
+  check(online.includes(song('studio.js')), 'missing studio controls')
+  check(online.includes(read('vendor/' + files.bank)), 'missing synth bank loader')
 
   // Compile every synth, including any optional voices for older scores.
   const tools = Function(compiler + '\nreturn PatchTools')()
@@ -60,29 +56,19 @@ function checkStudio(slug) {
     previous = start
   }
 
-  // External credit links are fine. Playback must need only the downloaded HTML.
-  check(offline.includes(engine) && offline.includes(song('bridge.js')), 'missing inline runtime')
-  const markup = offline.split('<script', 1)[0]
-  for (const [, tag, ref] of markup.matchAll(/<(\w+)\b[^>]*?\s(?:src|href)="([^"]*)"/g)) {
-    if (tag === 'a' && ref.startsWith('https://')) continue
-    check(/^(?:#|data:)/.test(ref), 'external resource on the standalone page')
-  }
-  check(/<audio[^>]+src="data:audio\/mpeg;base64,/.test(markup), 'missing offline audio player')
-  check(!/<script\b[^>]*\ssrc=/.test(offline), 'external script on the standalone page')
-  for (const [file, mime] of [['mix.mp3', 'audio/mpeg'], ['source.zip', 'application/zip']]) {
-    const uri = 'data:' + mime + ';base64,' + readFileSync(dist(file)).toString('base64')
-    check(offline.includes(uri), 'missing or incorrect embedded ' + file)
-  }
   console.log(slug + ' · ' + Object.keys(voices).length + ' synths · ' + notes.length + ' events')
 }
 
+const pages = readdirSync('dist', { recursive: true }).filter(file => /\.(html|zip)$/.test(file))
+assert.deepEqual(pages.sort(), ['index.html', ...Object.keys(songs).map(slug => join(slug, 'index.html'))].sort())
 const home = read('dist/index.html')
+assert(!/Download HTML|offline/i.test(home), 'outdated homepage text')
 for (const name of ['styles.css', 'player.js', 'assets/icon.svg']) {
   assert(home.includes('"./' + name + '"') && read('dist/' + name).length, 'Missing ' + name)
 }
 for (const slug of Object.keys(songs)) {
-  assert(home.includes('href="./' + slug + '/index.html"'), 'Missing studio link for ' + slug)
+  assert(home.includes('href="./' + slug + '/"'), 'Missing studio link for ' + slug)
   assert(home.includes('src="./' + slug + '/art.svg"'), 'Missing cover for ' + slug)
   checkStudio(slug)
 }
-console.log('Verified the homepage, studio pages and standalone downloads.')
+console.log('Verified the homepage, four studio routes, live synths and playback assets.')

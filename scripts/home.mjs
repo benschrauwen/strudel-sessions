@@ -19,7 +19,7 @@ export function buildHome() {
     const [minutes, seconds] = duration.split(':').map(Number)
     total += minutes * 60 + seconds
     return `<article id="${slug}" data-wave="${wave}">
-        <a class="studio" href="./${slug}/index.html" aria-label="Open ${title} by ${artist} in the studio">
+        <a class="studio" href="./${slug}/" aria-label="Open ${title} by ${artist} in the studio">
           <div class="art">
             <div class="meta"><span>${String(index + 1).padStart(2, '0')}</span><span>${bpm}</span></div>
             <img src="./${slug}/art.svg" width="350" height="300" alt="">
