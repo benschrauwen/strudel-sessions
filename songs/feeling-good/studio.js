@@ -263,12 +263,12 @@ function createSynthEditor({sources,onApply,onHear,splitBank}) {
     ['Voice & orchestra',[
       ['fgvoice','Vocal melody','Breath, vibrato and shifting vowel shapes carry the wordless melody. Try scaling p.vibrato down to steady held notes.'],
       ['fgstrings','Hushed strings','These sustained chords fill the rests between the opening phrases. Try shortening the attack.'],
-      ['fghorn','Brass call','The brass answers the voice with short, bright accents.']
+      ['fghorn','Brass call','The second brass stab lands one beat after the first. Try changing the filter to soften the attack.']
     ]],
     ['Pulse & bass',[
       ['fgpulse','Gated lead','Follow the sixteenth notes as the synth opens up in the first build.'],
-      ['fgedge','Bright layer','Listen for the upper edge of the riff when the kick arrives.'],
-      ['fgsub','Pulsing sub','A low pulse fills the space between the kicks.'],
+      ['fgedge','Bright layer','The upper pair spreads across the stereo field in the second drop. Try narrowing the detuning.'],
+      ['fgsub','Pulsing sub','The low root stays centered as the detuned octave rises between kicks.'],
       ['fgreese','Bowed bass','Follow the long bass notes under the strings in the reprise.']
     ]],
     ['Drums',[
@@ -281,7 +281,7 @@ function createSynthEditor({sources,onApply,onHear,splitBank}) {
       ['fgrise','Air riser','A rising wash of air lifts the build.'],
       ['fgsigh','Reverse swell','Listen for the swell in the space around the vocal line.'],
       ['fghit','Impact','The second build uses a low impact to suggest an early drop.'],
-      ['fgcut','Drop mute','This envelope cuts the effect tails just before the kick lands.'],
+      ['fgcut','Drop mute','A wash of air cuts off the echoes just before the kick lands.'],
       ['ar_mix','Master mix','This affects the whole track. Keep the final limiter and start with small changes.']
     ]]
   ]
@@ -619,8 +619,8 @@ function createSynthEditor({sources,onApply,onHear,splitBank}) {
     if(!next||next[0]>t+4)return 'Applied. Choose Hear in song to jump to this sound.'
     return 'Live · New notes use this version. Held notes finish naturally.'
   }
-  const cue={fgvoice:1,fgstrings:0,fghorn:14,fgsub:33,fgreese:55,fgpulse:25,fgedge:33,
-    fgkick:33,fgclap:41,fghat:41,fgroll:29,fgrise:25,fgsigh:22,fghit:25,fgcut:32,ar_mix:33}
+  const cue={fgvoice:1,fgstrings:0,fghorn:8,fgsub:33,fgreese:55,fgpulse:25,fgedge:33,
+    fgkick:33,fgclap:41,fghat:41,fgroll:29,fgrise:25,fgsigh:7,fghit:25,fgcut:32,ar_mix:33}
   async function hear(name){
     if(busy)throw Error('Wait for the song to start.')
     const current=score||preview, preferred=cue[name]?barTime(current,cue[name]):0

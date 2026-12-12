@@ -8,7 +8,6 @@ const trackKnobs = {
     [['fgsub', 'fgreese'], ['cut', 'send', 'level']],
     [['fgkick'], ['bite', 'level']],
     [['fgclap', 'fghat', 'fgroll'], ['decay', 'send', 'level']],
-    // fgcut mutes the reverb before a drop. It makes no sound to adjust.
-    [['fgrise', 'fgsigh', 'fghit'], ['send', 'level'], ['fgcut']]
+    [['fgrise', 'fgsigh', 'fghit', 'fgcut'], ['send', 'level']]
   ]
 }

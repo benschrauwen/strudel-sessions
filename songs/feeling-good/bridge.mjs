@@ -29,7 +29,7 @@ export async function makeScore(code,params=defaults){
   const bar=1/cps, pickup=.5*bar
   const events=[[0,'/g_new',101,0,0],[0,'/s_new','ar_mix',900,1,0,'beat',bar/4,...Object.entries(params).flat()]]
   const spans=new Map()
-  const shots={fgkick:.255,fgclap:.216,fghit:2.1}
+  const shots={fgkick:.1906,fgclap:.216,fghit:2.1}
   let id=1100
   for(let cycle=0;cycle<104;cycle++){
     const hits=pattern.queryArc(cycle,cycle+1,{_cps:cps}).filter(h=>h.hasOnset())

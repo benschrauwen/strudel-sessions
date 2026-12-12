@@ -44,6 +44,13 @@ export async function testSession(slug, compiled, duration, notes) {
       // The midpoint impact in the second build must leave room for the pulse.
       const downbeat = bar => Number((score.pickup + bar * score.bar).toFixed(6))
       const starts = voice => notes.filter(row => row[1] === voice).map(row => row[0])
+      // Check the actual score output. A malformed velocity pattern can silently
+      // remove an entire layer even when its synth compiles successfully.
+      const brass = new Set(starts('fghorn'))
+      assert(brass.has(downbeat(8)) && brass.has(downbeat(8.25)), 'Missing brass answer')
+      const layers = starts('fgedge')
+      assert(layers.filter(t => t === downbeat(87)).length > layers.filter(t => t === downbeat(33)).length,
+        'Missing the additional detuned layer in drop 2')
       const kicks = starts('fgkick')
       assert.equal(kicks[0], downbeat(33))
       assert.equal(kicks.find(t => t >= downbeat(49)), downbeat(87))
