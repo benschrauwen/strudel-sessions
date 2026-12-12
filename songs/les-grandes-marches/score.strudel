@@ -1,0 +1,231 @@
+// Les Grandes Marches / Moderat
+// One cycle is a bar of 4/4. Each .s() names a JavaScript synth.
+const bpm = 136
+const loopDrop = false  // Set to true for the 48-bar drum and bass loop.
+setcpm(bpm / 4)
+
+// The top line takes twelve bars to climb. Change pitch on the second stab.
+const climb = note(`<
+  g#4 g#4 [g#4@3 a#4@13] a#4 [a#4@3 b4@13] b4
+  [b4@3 c#5@13] c#5 [c#5@3 d#5@13] d#5 [d#5@3 e5@13] e5
+>`).struct("x@3 x@5 x@4 x@4")
+
+// The pick and the ringing string share a pulse. The attack changes on each stroke.
+const touch = "<[.7@3 .91@5 .86@4 .97@4] [.07@3 .86@5 .94@4 .08@4] [.48@3 .82@5 .87@4 .58@4] [.84@3 .45@5 .93@4 .62@4]>"
+const hold = "<[.94@3 .742@5 .81@4 .877@4] [.95@3 .75@5 .825@4 .875@4]>"
+const reed = climb.s("mreed")
+  .attack(.002).decay(.22).sustain(.92).release(.052).clip(hold)
+  .vib(4.15).vibmod(.032).penv(.12).pdecay(.037).pattack(.002)
+  .fm(.025).fmh(2.012).fmdecay(.031).fmsustain(.002)
+  .lpf(sine.range(3650,4720).slow(7)).lpenv(.45).lpd(.082).pan(.44)
+  .shape(touch).velocity("<[1@3 .72@5 .975@4 .95@4] [1.14@3 .82@5 1.08@4 1.14@4]>")
+  .room(.68).delay(.71)
+const bow = climb.s("mbow").attack(.003).decay(.119).sustain(.13)
+  .release(.093).vib(4.8).vibmod(.028).pan(.51).lpf(4200).clip(hold)
+  .shape(touch).room(.68).delay(.60)
+const stairs = level => stack(reed.gain(level), bow.gain(level*.44))
+
+// The low pickup and its first echo sit just ahead of the picked notes.
+const catchNote = note("<[~@2.4 b3@1.6 ~@12] ~>").s("mcatch")
+  .penv(.39).pattack(.048).pan(.90)
+  .attack(.048).decay(.16).sustain(.21).release(.07).lpf(850)
+  .gain(.25).room(.51).delay(.63)
+const breath = s("~@7 mbreath ~@8").attack(.025).decay(.054)
+  .bpf(2100).bpq(1.75).pan(.60).gain(.043)
+
+const flicker = s("mflick").struct("x ~ ~ x  ~ ~ ~ ~  x ~ ~ ~  x ~ ~ ~")
+  .attack(.001).decay(.062).hpf(3300)
+  .pan(sine.range(.23,.72).slow(5)).gain(.36).room(.34)
+
+// Eight bars below the twelve above. The two parts realign every 24 bars.
+const roots = note("<g#2@2 c#3 [c#3 d#3] e2@2 f#2@2>")
+const bassNotes = roots.struct("x@2 ~ x@4 ~ x@2 ~@2 x@2 ~@2")
+const motor = (cut, level) => bassNotes.s("mmotor")
+  .attack(.001).decay(.088).sustain(.8).release(.037).vib(3.8).vibmod(.067)
+  .lpf(cut).lpenv(1.8).lpa(.002).lpd(.105).lps(.08)
+  .gain(level)
+const coreBass = bassNotes.s("mcore").attack(.006).decay(.13)
+  .sustain(.84).release(.057).gain(.4)
+// At the drop the deep octave lands on 1, 9 and 13. Once in four bars
+// it also follows the long answer on step 4, right through the pickup kick.
+const lowPulse = "<[x@2 ~@6 x@2 ~@2 x@2 ~@2]!3 [x@2 ~ x@4 ~ x@2 ~@2 x@2 ~@2]>"
+const sub = roots.transpose(-12).struct(lowPulse).s("msub")
+  .attack(.017).decay(.15).sustain(.87).clip(1.045).release(.419)
+  .gain("<.755 .76 .696 .70 .63 .64 .73 .72>")
+// The octave above speaks most clearly between the kick and snare.
+const rasp = bassNotes.s("mrasp").fm(.44).fmh(1.004)
+  .velocity(".74@3 1.23@5 .91@4 1@4")
+  .lpf("<1340 760 1190 1080 1240 651 994 1160>").lpenv(1.43).lpd(.142)
+  .attack(.004).decay(.167).sustain(.421).release(.165).gain(.438)
+
+// Kick on steps 1, 8, 9 and 13, with an extra pickup every fourth bar.
+const feet = "<[x@7 x x@4 x@4]!3 [x@5 x@2 x x@4 x@4]>"
+const kick = note("f#1").struct(feet).s("mkick")
+  .penv(35).pattack(.001).pdecay(.425).clip(4)
+  .attack(.001).decay(.334).gain(1.42)
+const knock = note("d#3").struct(feet).s("mknock")
+  .penv(18).pdecay(.036).attack(.001).decay(.062)
+  .lpf(3100).gain(.8)
+
+// The backbeat comes early, then late. Split the clap into a snap and a tail.
+const back = "~@3 x@4 ~@7 x@2"
+const snap = note("f#3").struct(back).s("msnap")
+  .penv(9).pdecay(.04).attack(.001).decay(.15).gain(.72)
+const clap = s("mclap").struct(back).hpf(870).lpf(7420)
+  .attack(.002).decay(.108)
+  .late(.006).gain(.76).room(.46)
+const flam = clap.early(.008).lpf(4400).decay(.045).gain(.55)
+const hats = s("mhats").struct("x ~ x ~  ~ ~ x ~  x ~ x x  x ~ ~ ~")
+  .velocity(".86 .49 .42 .64 .91 .56 .78 .35")
+  .hpf(5200).decay(.105).pan(.37).gain(.35)
+const shuffle = s("mhats").struct("~ ~ x ~  x x ~ ~  ~ ~ x ~  ~ ~ x ~")
+  .decay(".052 .14 .056 .09").pan(.74)
+  .hpf(4850).lpf(10700).gain(.44)
+const grit = s("mgrit").struct(feet).decay(.058).lpf(3100).gain(.65)
+const beat = stack(kick, knock, grit, snap, clap, flam, hats)
+const fullBeat = stack(beat, shuffle)
+// The low kick settles a little later against the deep octave.
+const dropBeat = stack(kick.pdecay(.559).decay(.405).gain(1.47), knock, grit, snap, clap, flam, hats)
+const dropShuffle = stack(dropBeat, shuffle)
+
+// Each step in the High lane lasts two bars. The next bow starts before the last one lifts.
+// Shape controls the saw component of the string tone.
+const strings = (notes, levels) => note(notes).velocity(levels).slow(2)
+  .s("mstring").clip(1.04).attack(.81).decay(.85).sustain(.94).release(1.58)
+  .penv(.22).pattack(.34).vib(4.7).vibmod(.094).shape(.52)
+  .detune(.215).spread(.97).pan(.52).lpf(3950).room(1.3).delay(.15)
+
+// Bars 33–48. One long G♯ spans bars 39–42 while the lower line moves.
+const highClimb = stack(
+  strings("<d#5 e5 f#5 g#5@2 a#5 b5 c#6>",
+          "<.72 .39 1.11 .54@2 .46 .962 .22>").gain(.148),
+  strings("<g#4 c#5 g#4 a#4 b4 c#5 d#5 e5>",
+          "<.36 .25 .54 .23 1.04 .94 1.14 .76>")
+    .attack(1.19).release(1.87).penv(.045).shape(.33)
+    .pan(.445).vib(5.1).vibmod(.067).detune(.179).gain(.163),
+  strings("<~@3 g#4@2 a#4 b4 c#5>", "<~@3 .8@2 .98 .53 .64>")
+    .attack(1.41).release(2).pan(.6).shape(.2).lpf(2550).gain(.123)
+)
+
+// The E curls down just before the kick, with the longer strings still ringing.
+const highTurn = note("<~@15 [~@7 e4]>").s("mhalo").penv(-12).pattack(.22)
+  .attack(.02).decay(.16).sustain(.21).release(.18).vibmod(.08)
+  .room(1.32).delay(.1).gain(.213)
+
+// A soft E arrives before the full beat and the picked figure meet again.
+const highPickup = note("<~@15 [~ e5]>").s("mstring")
+  .attack(.53).sustain(.87).release(1.52).vibmod(.06).shape(.32)
+  .spread(.68).room(1.18).gain(.195)
+
+// Bars 105–120. Lower strings lead the ascent, with an octave answering quietly.
+// The upper G♯ hangs across the restart of the picked line.
+const highReturn = stack(
+  strings("<g#4 a#4 b4 c#5 d#5 e5 g#4 a#4>",
+          "<.566 .47 .987 .73 1.23 .30 .69 .5>")
+    .attack(1.06).release(1.85).shape(.535).lpf(3900)
+    .penv(.09).vibmod(.068).pan(.455).gain(.190),
+  strings("<g#5 a#5 b5 c#6 g#5@4>", "<.62 .4 .35 .35 .51@4>")
+    .attack(1.32).release(1.92).spread(.99).shape(.21)
+    .pan(.57).detune(.21).vib(4.1).lpf(2900).gain(.127),
+  strings("<~ c#5 g#4 ~ g#4 c#5 b4 g#4>", "<~ .92 .55 ~ .68 .70 .39 .59>")
+    .attack(1.52).release(1.63).shape(.2).spread(.88)
+    .penv(-.12).vib(5.2).pan(.62).gain(.128)
+)
+
+// The same section keeps bowing through both drum passages.
+// One ascent takes twelve bars, so the shuffle enters four bars into the next one.
+const highSteps = strings("<g#4 a#4 b4 c#5 d#5 e5>", "<.91 .69 1.46 .8 1.45 .56>")
+  .attack(.91).release(2.07).clip(1.09).shape(.49).lpf(3400).room(1.55)
+  .penv(.09).vibmod(.068).pan(.455)
+
+// Bars 49–72. The longer G♯ and A♯ move independently of the twelve-bar line.
+const highBeat = stack(
+  highSteps.gain(.222),
+  strings("<d#5 e5 f#5 g#5@2 a#5 b5 c#6 d#5 e5 f#5 g#5>",
+          "<.53 .67 .65 1.13@2 .46 1.14 .36 .56 .64 1.18 1.22>")
+    .clip(1.09).release(1.96).gain(.18),
+  strings("<g#5 c#5 g#4 b4 g#4 a#4@2 g#4 f#5 g#5 g#4 a#4>",
+          "<.66 .64 .44 .81 .67 1.18@2 .75 .58 .94 .77 1.11>")
+    .attack(1.08).release(2.12).pan(.6).shape(.24).lpf(2650).gain(.197)
+)
+
+// Bars 121–144. Continue from the A♯ in highReturn. Leave space above
+// the held G♯ for the glides, then let the strings rise into the final echo.
+const highFinal = stack(
+  highSteps.early(4).gain("<.16@8 .205@16>"),
+  strings("<g#5@2 g#5@2 g#5 a#5 b5 c#6 g#5@2 g#5 a#5>",
+          "<.47@2 .54@2 .87 .54 .62 .48 1.02@2 1.11 .78>")
+    .attack(1.32).release(1.92).spread(.99).shape(.21)
+    .pan(.57).detune(.21).vib(4.1).lpf(2900).gain(.164),
+  strings("<g#4@3 b4 g#4 b4 g#4 b4 g#4 b5 f#5 b5>",
+          "<1.05@3 .77 .64 .64 .87 .68 .84 .78 .91 1.07>")
+    .attack(1.08).release(2.02).shape(.2).spread(.96)
+    .penv(-.12).vib(5.2).pan(.62).gain(.165)
+)
+
+// Only a quiet G♯ is left underneath the bridge.
+const highBridge = strings("<g#4@3 g#4@2 g#4@3>", "<.86@3 .74@2 .72@3>")
+  .attack(.64).release(2.14).shape(.23).lpf(1900).gain(.135)
+
+// High pitches slide in together as the beat cuts out.
+const high = note(`<
+  [~ c#6 d#6@9 e6@5 f#6@2 g#5@6 a#5@4 b5@4]
+  [c#6@2 d#6@8 e6@6 f#6@2 g#5@7 a#5@3 b5@4]
+>`).slow(8).s("mhalo").attack(.41).decay(.73).sustain(.89).release(1.13)
+  .penv(1.4).pattack(.51).clip(1.035)
+  .vib(5.35).vibmod(.29).pan(sine.range(.32,.68).slow(7))
+  .delay(.39).room(1.55)
+const halo = level => stack(high.gain(.119*level),
+  high.late(.024).vib(4.1).vibmod(.37).gain(.088*level),
+  high.s("msky").detune(.47).spread(.93).lpf(1910).gain(.133*level))
+const air = s("mair").attack(.45).sustain(.81).release(.46)
+  .bpf(saw.range(1200,8200).slow(16)).bpq(1.4).gain(.52)
+
+// The last eight bars dissolve into echoes and a falling pitch.
+const wash = s("<[~ mwash] ~ [~ mwash] mwash ~@4>").attack(.27).decay(.56)
+  .sustain(.062).release(.78).bpf(2170).gain(.6)
+  .delay(.62).room(1.25)
+const distant = note("<[b5 c#6@3] c#6 d#5 e5 ~@4>")
+  .s("mfar").attack(.15).decay(1.25).sustain(.34).release(1.4)
+  .vib(4.25).vibmod(.53).gain(.19).room(1.12)
+const unwind = note("<~@4 g#4@2 f#4 d#4>").s("mfall")
+  .fm(.28).fmh(1.038).penv("<0@4 -2@2 -3 -12>").pattack("<1@4 3.53@2 1.76 1.76>")
+  .lpf(3020).vib(13.8).vibmod(.53)
+  .tremolo("<12@4 16@2 21 24>").tremolodepth(.91)
+  .attack(.42).release(.35).gain("<0@4 .37@2 .85 1.47>")
+  .pan(.42).room(.58)
+
+const weight = coreBass.decay(.14).sustain(.49).release(.164)
+  .gain("<.55@4 .92@2 .68@2>")
+  .velocity("1@3 1.47@5 1@4 1@4")
+const heavy = stack(motor(985,.304).release(.117), weight, sub, rasp)
+// In the optional loop the strings complete four ascents in 48 bars.
+const dropStrings = loopDrop
+  ? arrange([16, highReturn], [24, highFinal], [8, highFinal])
+  : highReturn
+const drop = stack(heavy, dropShuffle, catchNote, flicker, stairs(.55), dropStrings)
+const bridge = stack(coreBass.gain(.52), motor(saw.range(260,960).slow(16),.55),
+  catchNote.lpf(700), highBridge, halo(1), air, breath)
+
+// First the climb, then the bass, then the drums. Each length is in bars.
+const song = arrange(
+  [8, stack(stairs(.35), catchNote, breath)],
+  [8, stack(stairs(.44).early(8), catchNote, breath)],
+  [16, stack(stairs(.46).early(4), catchNote, breath,
+    flicker, motor(saw.range(620,995).slow(16),.42), coreBass.gain(.22))],
+  [16, stack(stairs(.51).early(8), catchNote, breath, highClimb, highTurn,
+    flicker, motor(saw.range(890,1220).slow(16),.56), coreBass.gain(.29))],
+  [16, stack(beat, stairs(.56), catchNote, motor(1170,.61), coreBass, highBeat)],
+  [8, stack(fullBeat, stairs(.56).early(4), catchNote, motor(1240,.62), coreBass,
+    highBeat.early(16))],
+  [16, bridge],
+  [16, stack(heavy, dropBeat, catchNote, breath, flicker, highPickup)],
+  [16, drop],
+  [24, stack(heavy, dropShuffle, catchNote, stairs(.56).early(4),
+    highFinal, arrange([8, halo(.36)], [8, halo(.62).early(8)], [8, halo(1)]), air)],
+  [8, stack(wash, distant, unwind, unwind.late(.046).pan(.76).vib(16.6).vibmod(.63))]
+)
+
+// Leave headroom for the sub and kick on coincident hits.
+const mix = loopDrop ? drop.ribbon(0, 48) : song.ribbon(0, 152)
+Object.assign(mix.postgain(.61), { loopDrop })

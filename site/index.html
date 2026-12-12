@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101110">
+  <title>Live sessions · Strudel × SuperSonic</title>
+  <meta name="description" content="Listen to electronic tracks rebuilt in Strudel and SuperSonic. Open a studio to change the score, shape the synths and hear your edits live.">
+  <link rel="icon" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./player.js"></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7A1.4 1.4 0 0 1 8.13 3.5l12.14 7.3a1.4 1.4 0 0 1 0 2.4L8.13 20.5A1.4 1.4 0 0 1 6 19.3Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M4 5a.7.7 0 0 1 1.1-.6L16 11.6V5a1 1 0 0 1 1-1h1.7a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H17a1 1 0 0 1-1-1v-6.6L5.1 19.6A.7.7 0 0 1 4 19Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </svg>
+  <header class="wrap bar">
+    <div class="brand"><img src="./assets/icon.svg" width="31" height="31" alt="">Strudel <span>×</span> SuperSonic</div>
+    <button class="about" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.45"/><path stroke="currentColor" stroke-width="1.7" d="M10 9v5M10 5.7v1.6"/></svg> About</button>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Live sessions<span>.</span></h1>
+        <p>Listen to the mixes or open a studio to edit the music live.</p>
+      </div>
+      <button class="primary" id="all"><svg aria-hidden="true"><use href="#play"/></svg><span>Play all</span></button>
+    </div>
+    <section aria-label="Sessions" class="covers">
+      <!-- SESSIONS -->
+    </section>
+    <div class="credits">
+      <span><!-- SUMMARY --></span>
+      <span>Built with <a href="https://strudel.cc/">Strudel</a> and <a href="https://github.com/samaaron/supersonic">SuperSonic</a></span>
+    </div>
+  </main>
+  <section class="player" aria-label="Mix player" hidden>
+    <div class="wrap controls">
+      <a class="now" id="current">
+        <img id="thumbnail" alt="" width="50" height="50">
+        <span><strong id="track"></strong><small id="artist"></small></span>
+      </a>
+      <div class="transport">
+        <button id="prev" aria-label="Previous track"><svg aria-hidden="true"><use href="#next"/></svg></button>
+        <button id="toggle" aria-label="Pause"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        <button id="skip" aria-label="Next track"><svg aria-hidden="true"><use href="#next"/></svg></button>
+      </div>
+      <div class="scrub">
+        <time id="elapsed">0:00</time>
+        <div class="seek">
+          <svg viewBox="0 0 900 68" preserveAspectRatio="none" aria-hidden="true">
+            <defs><path id="wave"/><clipPath id="progress"><rect id="crop" width="0" height="68"/></clipPath></defs>
+            <use href="#wave" stroke="#646764"/><use href="#wave" stroke="var(--green)" clip-path="url(#progress)"/>
+          </svg>
+          <input type="range" min="0" max="1" value="0" step="0.05" id="position" aria-label="Playback position">
+        </div>
+        <time id="duration"></time>
+      </div>
+      <button id="stop" aria-label="Close player"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div role="status" id="notice"></div>
+  </section>
+  <audio id="audio" preload="none"></audio>
+  <dialog aria-labelledby="about-title">
+    <form method="dialog"><button aria-label="Close" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <h2 id="about-title">About the sessions</h2>
+    <p>Each track is a synthesized interpretation. Press play on a cover to hear the mix, or select the title to open its studio.</p>
+    <p><strong>Strudel</strong> sets the notes and rhythms. <strong>SuperSonic</strong> turns them into sound. Change the score or a synth, adjust the mix, and follow each part as it plays.</p>
+    <p>Use <strong>Download HTML</strong> at the bottom of a studio to take the whole session offline.</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,285 @@
+// The Arrival • FaderX / Strudel + SuperSonic
+// Run inside the companion instrument. One cycle is one bar.
+const bpm = 125
+setcpm(bpm / 4)
+
+// Nine six-step cells travel across the beat. The last two close the gap.
+const cascade = notes => note(mini([
+  '~ ~', ...Array(9).fill(notes + ' ~ ~'), notes, notes
+].join(' '))).slow(4)
+
+const tumble = cascade('bb4 a4 g4 d4')
+const answer = note(`<
+  [a4 c4 ~ ~ c5 bb4 a4 c4 ~ ~ c5 bb4 a4 c4 ~ ~]
+  [c5 bb4 a4 c4 ~ ~ c5 bb4 a4 c4 ~ ~ a4 c4 ~ ~]
+  [d5 bb4 a4 g4 d4 ~ d5 bb4 a4 g4 d4 ~ d5 bb4 a4 g4]
+  [d4 ~ d5 bb4 a4 g4 d4 ~ d5 bb4 a4 g4 bb4 a4 g4 d4]
+>`)
+const hook = arrange([12, tumble], [4, answer])
+const glass = line => line.s("arglass").lpf(3700)
+  .pan(sine.range(.35,.65).slow(3)).room(.36)
+const lead = glass(hook).room(.49).clip(.8281).gain(.353).velocity("[.89 .91 1 .86]*4")
+
+// The kick sends a second envelope to the sidechain bus.
+// Three separate sub notes breathe between its hits.
+const foot = note("g1*4").s("arkick").gain(.79)
+const low = note("<g1@8 eb2@4 c2@4>").struct("[~ x x x]*4")
+  .s("arbase").clip("[1 1.6129 1.6129 1.071225]*4").velocity("[0 .73 .95 1]*4").gain(.367)
+const answerDrum = note("~ ~ f#3 ~  ~ ~ ~ b3  ~ ~ f#3 ~  ~ ~ ~ b3")
+  .s("artom").velocity(".79 1 .74 .91").gain(.39)
+const hats = s("[~ arhat]*4").lpf(5360).decay(.123).pan(.58).gain(.327)
+const after = s("[~ ~ ~ arhat]*4").late(.009).lpf(6550)
+  .pan(.31).decay(.088).gain(.153)
+const clap = s("~ arsnap ~ arsnap").late(.003).gain(.162)
+const shimmer = s("[~ arsky ~ arsky]*4").lpf(5350).room(.61)
+  .attack(.003).clip(.1296).release(.13).gain(.059)
+const beat = stack(foot.sustain(.8), hats, after, clap.gain(.051), answerDrum, shimmer)
+const haze = s("arsky").lpf(9250).attack(.07).release(.31).room(.21).gain(.023)
+
+// Every fourth bar, brass replaces the first three beats of bass.
+const blast = note("<[g2@3 ~] ~@3 [g2@3 ~] ~@3 [eb3@3 ~] ~@3 [c3@3 ~] ~@3>")
+  .s("arveil").attack(.075).release(.59).clip(.3969).lpf(5360).room(.61)
+const crash = s("<arsky ~@3>").attack(.009).clip(.0484).release(.87)
+  .lpf(4460).room(.64).gain(.109)
+const flare = note("<g2 ~@3 g2 ~@3 eb3 ~@3 c3 ~@3>").s("arjet").gain(.31)
+const brass = stack(flare, blast.gain(.211), blast.transpose(7).gain(.156),
+  blast.transpose(12).pan(.62).gain(.19), crash)
+const spaceBass = low.mask("<[0 0 0 1] 1 1 1>")
+
+// In the break the falling figure moves down an octave.
+const ripple = arrange(
+  [4, cascade('bb3 a3 g3 d3')], [4, cascade('c4 bb3 a3 f3')],
+  [4, cascade('d4 bb3 a3 g3')], [4, cascade('eb4 d4 a3 f#3')]
+)
+const roots = note("<g1@4 f1@4 eb1@4 d1@4>")
+const strings = note(`<
+  [g2,d3,bb3,g4]@4 [f2,c3,a3,a4]@4
+  [eb2,bb2,g3,bb4]@4 [d2,a2,f#3,a4]@4
+>`).s("arveil").attack(1.7).release(1.66).lpf(1230).room(.75)
+const choir = note("<g4@4 a4@4 bb4@4 a4@4>").s("arglow")
+  .attack(1.53).release(1.23).pan(.58).room(.83)
+const foundation = roots.s("arglow").attack(.51).release(.76).room(.07)
+const ripples = glass(ripple).lpf(saw.range(730,1650).slow(16))
+  .clip(1.8496).room(.87).gain(.174)
+const mist = s("arsky").attack(.72).release(.81).room(.62)
+  .lpf(saw.range(1750,5710).slow(16)).gain(.014)
+const swell = s("<~@3 arsky>").attack(1.78).release(.27).lpf(5470).room(.68)
+const pickup = s("<~@3 [~@2 arsnap arsnap arsnap arsnap arsnap arsnap]>")
+  .velocity(".49 .76 .93 1").gain(.152)
+const scenery = stack(strings.gain(.083), choir.gain(.037), foundation.gain(.17), mist)
+// Opening. Six descending notes fill the bar right down to the bass.
+// Let ten groups run over the beat and use four notes to change chord.
+const flow = phrase => note(mini(Array(11).fill(phrase).join(' ')
+  .split(' ').slice(0,64).join(' '))).slow(4)
+const brook = arrange(
+  [4, flow('bb3 a3 g3 d3 bb2 g2')],
+  [4, flow('c4 bb3 a3 c3 bb2 a2')],
+  [4, flow('d4 bb3 a3 g3 d3 bb2')],
+  [4, flow('eb4 d4 a3 f#3 eb3 d3')]
+)
+const water = brook.s("arwater").attack(.007).clip(.8836).release(.092)
+  .pan(sine.range(.395,.605).slow(3)).room(.53)
+const whisper = note("<~ [~@12 g4 g4 ~ g4] [g4 ~ g4 ~@13] ~@13>")
+  .s("arwater").lpf(2760).attack(.014).clip(.6241).release(.22)
+  .room(1.18).pan(".3 .7").gain(.127).velocity("1 .73 .61 .45")
+const undertone = roots.s("ardrone").sustain("<.31@4 .26@4 .63@4 .51@4>")
+  .decay("<1@4 1@4 .87@4 .22@4>").gain("<.213@4 .178@4 .166@4 .19@4>")
+const shadow = strings.attack(1.2).lpf(saw.range(470,1350).slow(16)).gain(.051)
+const opening = stack(
+  water.lpf(saw.range(590,1780).slow(16)).gain(saw.range(.139,.175).slow(16)),
+  whisper, undertone, shadow,
+  brook.s("arstack").lpf(saw.range(740,3340).slow(16)).spread(.41).attack(.01)
+    .clip(.7225).release(.066).room(.61).gain(saw.range(.004,.064).slow(16)),
+  s("<~@15 arsky>").attack(1.81).release(.62).gain(.042).lpf(4500), choir.gain(.022),
+  s("<arsky ~@15>").lpf(2650).attack(.146).clip(.0441).release(1.47).gain(.062).room(.61),
+  mist.gain(saw.range(.001,.009).slow(16))
+)
+
+// The second pass is still drumless. A splash, a broadening chord,
+// then the same figure catches a saw edge and loses its low end.
+const breath = s("<arsky ~@15>").attack(.006).clip(.0529).release(2.07)
+  .lpf(3730).gain(.146).room(.71)
+const shine = brook.s("arstack").attack(.006).clip(.4761).release(.085)
+  .lpf(saw.range(3100,6700).slow(16)).spread(.42).room(.46)
+  .gain("<.063@4 .078@4 .094 .107 .127 .164 .226 .265 .334 .402>")
+const inhale = s("<~ ~ arsky@2>").clip(.990025).attack(3.77).release(.31)
+  .lpf(5140).room(.43).gain(.203)
+const flash = stack(
+  s("<arsweep@4>").gain(1),
+  brook.early(12).s("arveil").attack(.007).clip(.585225).release(.125)
+    .lpf(6220).room(.25).gain(saw.range(.071,.275).slow(4)),
+  s("<arsky@4>").attack(.45).clip(.8281).release(.66).lpf(4970).room(.55).gain(.047),
+  s("<arsky ~@3>").attack(.003).clip(.0256).release(1.56).lpf(5720).gain(.236).room(.62),
+  note("<[d2,a2,d3,f#3,a3] ~@3>").s("arveil").attack(.035).clip(.5041)
+    .lpf(2750).room(.83).gain(.137).release(.76)
+)
+const firstBuild = stack(
+  water.lpf(saw.range(1470,3520).slow(16)).gain(.165), shine, breath,
+  roots.s("ardrone").sustain("<.34@4 .16@4 .36@4 .65@4>")
+    .decay("<.51@4 .27@4 .65@4 .61@4>").gain("<.13@4 .195@4 .171@4 .218@4>"),
+  strings.lpf(saw.range(2510,3720).slow(16)).gain(.069),
+  choir.gain(.044), mist.gain(.023),
+  arrange([8, silence],[4, inhale],[4, flash])
+)
+
+const breakdown = stack(scenery, ripples, crash.gain(.07).slow(4),
+  arrange([12, silence], [4, stack(swell.gain(.21), pickup)]))
+
+// Short brass and percussion voices for the later sections.
+const pulse = roots.struct("[~ x@3]*4").s("arglow")
+  .attack(.117).release(.036).clip(.8649).room(.07).gain(.167)
+const horns = note("<g3@4 a3@4 bb3@4 a3@4>").struct("[~ x]*4")
+  .s("arveil").attack(.036).release(.11).clip(.5929)
+  .lpf(saw.range(2780,4950).slow(16)).room(.55)
+const snare = hits => s("arsnap").struct(hits).gain(.21)
+// Open the filter at the first turnaround.
+const wide = hook.s("arveil").attack(.009).clip(.49).release(.067)
+  .lpf(sine.range(1810,3960).slow(8)).room(.55)
+const lift = stack(snare("x*4").velocity(saw.range(.08,.93).slow(4)),
+  swell.gain(.224), wide.early(12).lpf(saw.range(1430,5800).slow(4)).gain(.172))
+const turn = arrange([12, silence], [4, lift])
+const accent = wide.gain("<0@8 .113@4 .129@4>").lpf(4780).pan(.34)
+const drop = stack(beat, spaceBass, brass, lead, accent, turn, haze)
+// The kick and the first high note share the downbeat. Keep the next
+// eight bars dry, then bring in a restrained offbeat hat.
+const directHook = flow('bb4 a4 g4 d4 ~ ~')
+const bare = stack(foot.shape(.139), low, answerDrum,
+  directHook.s("arpearl").room(.131).gain(.323),
+  s("<~@7 arsky>").lpf(5420).attack(1.827).release(.19).gain(.094))
+const brighter = stack(foot.shape(.36),low,answerDrum,hats.gain(.229),
+  hook.s("arpearl").room(.25).gain(.335),
+  turn,accent.gain(.018))
+const fresh = arrange([8, bare],[8, brighter.early(8)])
+const sparks = s("~ arhat ~ arhat  ~ arhat ~ ~  ~ arhat ~ arhat  ~ ~ arhat arhat")
+  .decay(.061).lpf(7470).pan(sine.range(.19,.81).slow(3))
+  .velocity(".55 .92 .43 .89").gain(.101)
+// Second build. Horns on the offbeats, then a short pitched drum.
+const taps = stack(
+  s("arsnap*4").gain(.092).velocity(".84 1 .75 1"),
+  s("~ arhat ~ arhat").lpf(3180).decay(.083).gain(.101)
+)
+const liftHorns = stack(
+  horns.lpf(saw.range(1980,4620).slow(12)).gain(saw.range(.128,.225).slow(12)),
+  horns.transpose(12).lpf(3810).gain(saw.range(.088,.171).slow(12)),
+  horns.transpose(-12).lpf(1370).gain(.107)
+)
+const reprise = stack(
+  strings.gain(.087), choir.gain(.056), roots.s("ardrone").gain(.144)
+    .sustain("<.42@4 .46@4 .26@4 .51@4>").decay("<.6@4 .45@4 .29@4 .5@4>"), pulse.gain(.082),
+  liftHorns, ripples.gain(.15), glass(ripple.transpose(12)).gain(saw.range(.021,.115).slow(12)),
+  mist, taps
+)
+// Complete the previous descent before changing the bass on beat two.
+const leadIn = note(mini(['a3 c3 bb2 a2', ...Array(10).fill('d4 bb3 a3 g3 d3 bb2')].join(' '))).slow(4)
+const highBed = note("<[bb3,bb4,g4]@4>").s("arwhoop").spread(.91).lpf(2320).gain(.05).room(.36)
+const approach = stack(
+  leadIn.s("arwater").attack(.007).clip(.91).release(.09)
+    .lpf(2140).gain(.089).pan(sine.range(.24,.76).slow(3)).room(.44),
+  glass(leadIn.transpose(12)).lpf(saw.range(1820,4200).slow(4)).gain(.047),
+  note("<[f1 eb1@3] ~ ~ ~>").s("arglow").release(.4).attack(.113).gain(.181).room(.04),
+  note("<[~ eb2@3] eb2@3>").s("arglow").release(.119).attack(.69).gain(.112).room(.09),
+  note("<[~ bb2@3] bb2@3>").s("arveil").attack(.67).release(.17).lpf(1420).room(.32).gain(.102),
+  highBed, liftHorns.early(8).late(.014),
+  leadIn.s("arstack").shape(.67).spread(1.05).room(.33)
+    .lpf(3900).attack(.01).clip(.76).release(.094).gain(.072),
+  note("b2*4").s("argrain").gain(.294),
+  taps.gain(.075), inhale.lpf(4190).gain(.136)
+)
+
+// One six-note descent lasts two bursts. Its last four notes land
+// against the new, slower eighths in the final bar.
+const undercurrent = flow('eb4 d4 a3 f#3 eb3 d3')
+const gates = arrange([3, "x*16".slow(3)], [1, "x*4"])
+const hit = pitch => note(pitch).struct(gates)
+// Let a stereo A drift in and out on alternate bursts. For the last
+// four beats it steps down in two octaves against the running plucks.
+const calls = note("a4*16").slow(3).s("arwhoop").room(.24).spread(1.02)
+  .velocity("1 .45 1.14 .53 1.12 .61 .45 .35 .39 .38 .4 .31 .39 .46 1 .57".slow(3))
+  .lpf(3280).clip(.88).gain(.124)
+const flicker = note("[a3 f#3]*8").slow(3).s("arwhoop")
+  .clip(.65).room(.28).lpf(3510).gain(.055)
+const fall = note("a4 g4 f#4 eb4 d4 c4 bb3 a3").s("arwhoop")
+  .room(.27).spread(.94).lpf(3310)
+const endLine = arrange(
+  [3, stack(calls, flicker, calls.transpose(12).gain(.035))],
+  [1, stack(fall.gain(".089 .074 .078 .082 .09 .102 .112 .145"),
+    fall.transpose(12).spread(1.18).gain(".059 .062 .072 .078 .081 .092 .098 .154"),
+    note("~@3 d2").s("arglow").attack(.14).clip(.86).release(.095).room(.07).gain(.113))]
+)
+const stutter = stack(
+  undercurrent.s("arwater").attack(.006).clip(.93).release(.096)
+    .lpf(2890).gain(.097).pan(".25 .69 .34 .75 .31 .68").room(.34),
+  glass(undercurrent).clip(.95).lpf(2780).gain(.048).room(.29),
+  hit("d1").s("arfall").gain(.247),
+  hit("d2").s("arveil").attack(.021).clip(.18).release(.049).lpf(1220).room(.12).gain(.171),
+  hit("d3").s("arcall").lpf(2000).room(.207).spread(1.13).gain(.284),
+  s("arhat").struct(gates).lpf(4780).decay(.112).gain(.069),
+  endLine
+)
+const secondBuild = arrange([8, reprise], [4, approach], [4, stutter])
+
+// Drop two. One sustained bass note fills the space behind each kick.
+// The two bends approach F and D. The last two beats walk down.
+const bottom = note(`<
+  eb1 [eb1@3 f1] c1 [c1@2 d1 eb1] g1 g1 a1 [a1 bb1]
+  eb1 [eb1@3 f1] c1 [c1@2 c1 eb1] f#1 f#1 d2 [d2@2 bb1 a1]
+>`)
+const slide = "<0@3 [0@3 2] 0@7 [0@2 2 2] 0@4>"
+const secondBass = line => line.struct("[~ x@3]*4")
+  .s("arhold").penv(slide).gain(.184)
+// Carry the six-note motion ACROSS the chord changes. The first
+// three high accents land 0, 2 and 4 sixteenths into their phrases.
+const span = groups => mini(groups.flatMap(([n, cell]) =>
+  Array(n).fill(cell).join(' ').split(' ')).slice(0,256).join(' ')).slow(16)
+const highRun = note(span([
+  [11,'bb4 a4 g4 d4 ~ ~'], [11,'c5 a4 g4 d4 ~ ~'],
+  [9,'d5 bb4 a4 g4 d4 ~'], [1,'eb5 bb4 a4 g4 d4 ~'],
+  [11,'eb5 d5 a4 f#4 eb4 d4']
+]))
+// The dotted-eighth echoes fill the gaps at the end of each run.
+const highAccent = highRun.velocity(span([
+  [22,'1.2 1 .90 .44 0 0'], [10,'1.14 1 1 .97 .24 0'], [11,'1.09 1 1 .95 .34 .43']
+]))
+const prism = glass(highAccent).lpf(4420).clip(1.0404).gain(.306).room(.601)
+const detuned = highAccent.s("arstack").lpf(8320).attack(.005).clip(.5329)
+  .release(.114).spread(1.36).shape(1).room(.49).gain(.231)
+const edge = highAccent.transpose(12).s("arstack").lpf(9060)
+  .attack(.003).clip(.2809).release(.081).spread(1.05).shape(.87).room(.45).gain(.074)
+const chordSteps = note(`<
+  [eb3,g3,bb3,d4]@2 [c3,g3,bb3,eb4]@2
+  [g3,bb3,d4,g4]@2 [a3,c4,d4,g4] [bb3,d4,g4]
+  [eb3,g3,bb3,d4]@2 [c3,g3,bb3,eb4]@2
+  [f#3,a3,d4,g4]@2 [d3,f#3,a3,d4]@2
+>`)
+const chordPulse = chordSteps.struct("[~ x@3]*4").s("arstack")
+  .attack(.013).clip(.81).release(.116).lpf(8690).spread(1.45).shape(1).room(.57).gain(.153)
+// An independent answer blooms in the final 16 bars.
+const streak = note(`<
+  [~@2 eb4@2] [eb4@3 f4] g4 [g4@3 a4]
+  bb4 [bb4@3 c5] [eb5 d5] [c5 g4]
+  eb4 g4 [bb4 g4] [g4@3 f#4]
+  [f#4,d4]@2 [c4,d4] c4
+>`).s("arstack").attack(.121).release(.19).spread(1.39)
+  .lpf(5740).shape(.78).room(.54).gain(.207)
+const air = s("arsky*16").velocity("[.34 .81 1 .91]*4").attack(.002)
+  .lpf(5630).clip(.080656).release(.12).room(.68).gain(.197)
+const fullKit = stack(foot.shape(1.14).gain(.603), hats.gain(.276), after.gain(.189),
+  clap.shape(1).gain(.28), sparks.gain(.107), haze, air, crash.slow(4).gain(.149))
+const secondDrop = stack(
+  fullKit, secondBass(bottom), prism, detuned, edge, chordPulse
+)
+// Only the last chord's filtered return hangs in the air.
+const coda = note("<~@15 [~@15 d2]>").s("arglow")
+  .attack(.014).release(3.76).room(.23).gain(.132)
+const lastPass = stack(coda,
+  fullKit, secondBass(bottom), prism, detuned.gain(.233), edge,
+  chordPulse.gain(.14), streak
+)
+
+const song = arrange(
+  [16, opening], [16, firstBuild],
+  [16, fresh], [16, drop],
+  [16, breakdown], [16, secondBuild],
+  [16, secondDrop], [16, lastPass]
+)
+song.ribbon(0,128)

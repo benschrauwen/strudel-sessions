@@ -1,0 +1,85 @@
+// Blue Beings - a Strudel interpretation of Tamuz Dekel's track
+// One cycle = one bar. The echo follows the tempo.
+const bpm = 107
+const loopMiddle = false  // Set to true for the 24-bar middle loop.
+setcpm(bpm / 4)
+
+// Keep the two high notes as the strings underneath them change.
+const am = note("a3 c4 e4 a4  b4 c5 b4 a4  e4 c4 a3 c4  e4 a4 b4 c5")
+const cg = note("g3 c4 e4 g4  b4 c5 b4 g4  e4 c4 g3 c4  e4 g4 b4 c5")
+const da = note("a3 d4 f#4 a4 b4 c5 b4 a4  f#4 d4 a3 d4 f#4 a4 b4 c5")
+
+// Move the accents around the arch. The quiet notes fill in the gaps.
+const touch = `<
+  [1 .22 .34 .18  .29 .23 .80 .21  .91 .26 .33 .20  .28 .18 .72 .20]
+  [1 .23 .84 .28  .33 .18 .31 .21  .89 .28 .78 .23  .36 .22 .25 .18]
+  [1 .23 .74 .18  .87 .22 .28 .20  .35 .26 .89 .22  .76 .21 .66 .17]
+  [1 .25 .34 .19  .27 .24 .77 .21  .91 .26 .33 .23  .32 .18 .57 .12]
+>`
+const plucks = arrange([4, am], [4, cg], [4, da])
+  .s("bbpluck").fm(.41).fmh(2.01).fmdecay(.105).fmsustain(.04)
+  .attack(.010).decay(.128).sustain(.14).release(.22)
+  .vib(2.3).vibmod(.074)
+  .lpf(sine.range(960,1840).slow(8)).velocity(touch)
+  .gain(sine.range(.37,.45).slow(7)).pan(sine.range(.30,.55).slow(6)).orbit(1)
+  .delay(.20).delaytime(45/bpm).delayfeedback(.32)
+  .room(.72).roomsize(4.6)
+
+// Catch the previous string softly under a few accents.
+const rings = plucks.s("bbring").late(1/16).mask("0 0 1 0  0 0 1 0  1 0 1 0  0 0 1 0")
+  .velocity("<.21 .28 .16 .15>").vibmod(.19).decay(.22).pan(.76)
+const fingers = stack(plucks, rings)
+
+// The bass enters under the third shape and takes two routes back to A.
+const low = p => p.s("bbbass").attack(.48).decay(1.7)
+  .sustain(.75).release(.85).lpf(168).gain(.255).orbit(2)
+const firstBass = low(note("<~@8 d1@3 [d1 e1]>")).attack(1.1).gain(.19)
+const pedal = low(note("<a1@8 d2@3 [d2 e2]>"))
+const roots = low(note(`<
+  a1@3 e2  g1@4  a1@3 [a1 d2]
+  a1@4     g1@4  a1@3 [d2 g2]
+>`))
+
+// A wide string sound fades through the chord changes.
+const bloom = note("<[a3,e4,b4,e5] [g3,e4,b4,d5] [a3,d4,f#4,b4]>").slow(4)
+  .s("bbpad").unison(4).detune(.09).spread(.74)
+  .attack(3.1).decay(2.1).sustain(.72).release(3.2)
+  .vib(.39).vibmod(.067).lpf(sine.range(930,1580).slow(11))
+  .gain(.11).room(.98).roomsize(6).orbit(3)
+
+// High glass harmonics. Leave room for the delayed notes to answer.
+const glass = note(`<
+  [~@3 e5 ~@4] ~ [~@5 b5 c6 ~] [~ e5 ~@6]
+  ~ [~@3 b5 ~@3 g5] [~@5 d6 ~@2] ~
+  [~ a5 ~@4 e5 ~] [~@3 b5 ~@4] ~ [~@5 c6 b5 ~]
+>`).s("bbglass").fm(1.12).fmh(3.013).fmdecay(.27).fmsustain(.04)
+  .attack(.022).decay(.46).sustain(.15).release(1.05)
+  .vib(2.8).vibmod(.115)
+  .pan(sine.range(.23,.83).slow(7)).gain(.13).orbit(4)
+  .delay(.42).delaytime(30/bpm).delayfeedback(.49)
+  .room(1.1).roomsize(5.5)
+
+// Bend the G up a whole tone into the return of A minor.
+const reach = note("<~@22 a5@2>").s("bbreach")
+  .penv(2).panchor(1).pattack(3.4).pdecay(.1).psustain(1).prelease(3)
+  .attack(2.8).decay(1.3).sustain(.75).release(3.6)
+  .vib(4.2).vibmod(.10).pan(.61).gain(.105).room(.95).roomsize(6).orbit(3)
+
+// Let the second pass climb higher, then leave a last chord ringing.
+const middle = stack(fingers, roots, bloom, glass)
+const crest = stack(fingers, roots, bloom, glass.gain(.155), reach,
+  glass.early(2).gain(.075))
+const finalChord = note("<[a3,e4,b4] ~ ~>").s("bbfinal")
+  .attack(.08).decay(1.8).sustain(.2).release(2.7)
+  .gain(.072).room(1.05).roomsize(6).orbit(3)
+
+// Each pair sets a length in bars and the voices to play.
+loopMiddle ? Object.assign(middle, {loopMiddle:true}) : arrange(
+  [12, stack(fingers, firstBass, bloom.gain("<.017 .032 .056>".slow(4)))],
+  [12, stack(fingers, pedal, bloom.gain(.085))],
+  [24, stack(middle, reach)],
+  [24, crest],
+  [12, stack(fingers, roots, bloom.gain(.095))],
+  [4, stack(plucks.gain("<.39 .30 .19 .10>"), bloom.gain(.046))],
+  [3, finalChord]
+)

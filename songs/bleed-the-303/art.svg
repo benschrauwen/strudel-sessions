@@ -1,0 +1,243 @@
+<svg class="art" viewBox="0 0 442 396" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="bt3-case" x2=".8" y2="1">
+      <stop stop-color="#fff5df"/><stop offset=".18" stop-color="#d5ccc0"/><stop offset=".41" stop-color="#a69990"/><stop offset=".54" stop-color="#ccc6bb"/><stop offset=".82" stop-color="#817976"/><stop offset="1" stop-color="#b39a8b"/>
+    </linearGradient>
+    <linearGradient id="bt3-top" x1="0" x2="1" y1=".34" y2=".71">
+      <stop stop-color="#eee6d4"/><stop offset=".14" stop-color="#c5bdb1"/><stop offset=".25" stop-color="#d6cdc1"/><stop offset=".48" stop-color="#fff3df"/><stop offset=".72" stop-color="#dcd0c1"/><stop offset=".91" stop-color="#b9ada3"/><stop offset="1" stop-color="#dac3ae"/>
+    </linearGradient>
+    <linearGradient id="bt3-lip" x2="1" y2="0">
+      <stop stop-color="#514946"/><stop offset=".026" stop-color="#a0988b"/><stop offset=".18" stop-color="#766e69"/><stop offset=".46" stop-color="#665f5d"/><stop offset=".77" stop-color="#383337"/><stop offset=".975" stop-color="#4f403e"/><stop offset="1" stop-color="#f16d40"/>
+    </linearGradient>
+    <linearGradient id="bt3-wall" x2="0" y2="1">
+      <stop stop-color="#332928"/><stop offset=".23" stop-color="#61504a"/><stop offset=".65" stop-color="#393235"/><stop offset=".95" stop-color="#2a2527"/><stop offset="1" stop-color="#7e6a5d"/>
+    </linearGradient>
+    <linearGradient id="bt3-dark" x2=".9" y2=".26">
+      <stop stop-color="#403c3d"/><stop offset=".34" stop-color="#211e20"/><stop offset=".6" stop-color="#353034"/><stop offset=".94" stop-color="#111014"/><stop offset="1" stop-color="#211d1f"/>
+    </linearGradient>
+    <linearGradient id="bt3-panel" x2="1" y2=".54">
+      <stop stop-color="#1b191c"/><stop offset=".39" stop-color="#393538"/><stop offset=".74" stop-color="#272325"/><stop offset="1" stop-color="#131317"/>
+    </linearGradient>
+    <linearGradient id="bt3-rim" x1="0" x2=".85" y1=".1" y2="1">
+      <stop stop-color="#ffac7b"/><stop offset=".14" stop-color="#ffecd7"/><stop offset=".47" stop-color="#b79e8a"/><stop offset=".72" stop-color="#655a57"/><stop offset="1" stop-color="#b59d89"/>
+    </linearGradient>
+    <linearGradient id="bt3-pot" x1="0" x2=".85" y1=".1" y2=".82">
+      <stop stop-color="#605d5a"/><stop offset=".27" stop-color="#403e40"/><stop offset=".62" stop-color="#222126"/><stop offset="1" stop-color="#161317"/>
+    </linearGradient>
+    <linearGradient id="bt3-grip" x1="0" x2=".89" y1=".25" y2=".65">
+      <stop stop-color="#181619"/><stop offset=".17" stop-color="#696261"/><stop offset=".33" stop-color="#383436"/><stop offset=".7" stop-color="#171619"/><stop offset="1" stop-color="#0d0b10"/>
+    </linearGradient>
+    <linearGradient id="bt3-hot" x1="0" y1=".12" x2=".8" y2="1">
+      <stop stop-color="#ffba72"/><stop offset=".35" stop-color="#ff682d"/><stop offset=".8" stop-color="#fb3717"/><stop offset="1" stop-color="#b72512"/>
+    </linearGradient>
+    <linearGradient id="bt3-hotgrip" x1="0" y1=".25" x2=".9" y2=".67">
+      <stop stop-color="#792115"/><stop offset=".21" stop-color="#ff6824"/><stop offset=".56" stop-color="#de2e0d"/><stop offset="1" stop-color="#68160d"/>
+    </linearGradient>
+    <linearGradient id="bt3-key" x1="0" y1="0" x2=".12" y2="1">
+      <stop stop-color="#75685f"/><stop offset=".25" stop-color="#bcad9c"/><stop offset=".6" stop-color="#fdf2d9"/><stop offset=".91" stop-color="#e6daca"/><stop offset="1" stop-color="#fff6e3"/>
+    </linearGradient>
+    <linearGradient id="bt3-black" x1=".03" y1=".23" x2=".96" y2=".14">
+      <stop stop-color="#4b4546"/><stop offset=".28" stop-color="#211e20"/><stop offset=".77" stop-color="#121114"/><stop offset="1" stop-color="#2c282a"/>
+    </linearGradient>
+    <linearGradient id="bt3-trace" x1="0" x2="1" y2="0">
+      <stop stop-color="#ff3f1e" stop-opacity="0"/><stop offset=".15" stop-color="#ff431a"/><stop offset=".39" stop-color="#ffb365"/><stop offset=".51" stop-color="#ff5417"/><stop offset=".75" stop-color="#ff3218"/><stop offset=".9" stop-color="#ff8e4b"/><stop offset="1" stop-color="#ff5724" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="bt3-heat"><stop stop-color="#ff3916"/><stop offset=".34" stop-color="#f2310c" stop-opacity=".55"/><stop offset=".69" stop-color="#fb380e" stop-opacity=".15"/><stop offset="1" stop-color="#f22c0a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bt3-shade"><stop stop-color="#090507" stop-opacity=".91"/><stop offset=".71" stop-color="#090507" stop-opacity=".69"/><stop offset="1" stop-color="#090507" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bt3-flare"><stop stop-color="#fffbd0"/><stop offset=".1" stop-color="#ffb764"/><stop offset=".26" stop-color="#ff4c11" stop-opacity=".65"/><stop offset=".65" stop-color="#f52c04" stop-opacity=".22"/><stop offset="1" stop-color="#f82200" stop-opacity="0"/></radialGradient>
+    <pattern id="bt3-brush" width="9" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 .6H9" stroke="#fff9e8" stroke-opacity=".22" stroke-width=".45"/><path d="M0 2.8H9" stroke="#362626" stroke-opacity=".15" stroke-width=".43"/>
+    </pattern>
+    <pattern id="bt3-grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".75" fill="#fc7645"/></pattern>
+    <g id="bt3-screw">
+      <circle r="3" cy=".6" fill="#ffefdf"/><circle r="2.9" fill="#302b2b"/><circle cy="-.3" r="2.25" fill="url(#bt3-rim)"/>
+      <path d="m-1.6 .8 3.2-2.2" stroke="#383236" stroke-width="1.1"/>
+    </g>
+    <g id="bt3-dial">
+      <path d="M-13 15A20 20 0 1 1 13 15" stroke="#453935" stroke-width="1.7" stroke-dasharray=".1 4.65"/>
+      <path d="M-13 15l2-2.4m24 2.4-2-2.4" stroke="#271e1e" stroke-width="1.8"/>
+      <ellipse cx="1" cy="3" rx="22.5" ry="19" fill="url(#bt3-shade)" opacity=".72"/>
+      <circle r="15.3" fill="#161316" stroke="#60524c" stroke-width="1.3"/>
+      <circle r="14.8" cy="-1" cx=".4" fill="#110e12"/>
+    </g>
+    <g id="bt3-ribs" stroke-width="1">
+      <path d="m-9.2-15-5.3 13m7.6-8.5-5.3 13M-4-7.9-9.3 5.3m8.6-11L-6 7.6M3-4.1-2.2 9.1M6.5-3 1.2 10.1m9-14.4L5 9.4m8.9-15.3L8.7 7.4m8-16L11.4 4.6M19-12.5 13.8 1" stroke="#f8d7af" stroke-opacity=".27"/>
+      <path d="m-8.6-14.5-5.3 13m7.6-8.5-5.3 13m8-10.4-5.3 13.2m8.7-10.9L-5.4 8M3.5-4-1.6 9.4M7.1-3 1.8 10m9-14.4L5.5 9.3m9-15.3L9.3 7m8-16L12 4.3M19.5-13 14 0" stroke="#0a080b" stroke-opacity=".72"/>
+    </g>
+    <g id="bt3-knob">
+      <use xlink:href="#bt3-dial"/>
+      <path d="M-13.6-6.4-7.9-20.5 19.8-9 14.2 4.7A15 15 0 0 1-13.6-6.4Z" fill="url(#bt3-grip)"/>
+      <use xlink:href="#bt3-ribs"/>
+      <g transform="translate(6.4 -16)">
+        <circle r="15.1" fill="#131114"/>
+        <circle r="14.5" fill="url(#bt3-pot)" stroke="url(#bt3-rim)" stroke-width=".85"/>
+        <circle r="12.2" stroke="#08080b" stroke-width=".9"/>
+        <circle r="11.5" stroke="#fedfbe" stroke-opacity=".17" stroke-width=".6"/>
+        <path d="M-11-8.8A14 14 0 0 1 2-14" stroke="#fcf1d8" stroke-width="1.25" opacity=".7"/>
+      </g>
+    </g>
+    <g id="bt3-res">
+      <use xlink:href="#bt3-dial"/>
+      <path d="M-13.6-6.4-7.9-20.5 19.8-9 14.2 4.7A15 15 0 0 1-13.6-6.4Z" fill="url(#bt3-hotgrip)"/>
+      <use xlink:href="#bt3-ribs"/>
+      <g transform="translate(6.4 -16)">
+        <circle r="15.1" fill="#8e2010"/>
+        <circle r="14.4" fill="url(#bt3-hot)" stroke="#ff9963" stroke-width="1"/>
+        <circle r="11.5" stroke="#95210a" stroke-width=".85" opacity=".74"/>
+        <path d="M-11-8.8A14 14 0 0 1 2-14" stroke="#fff3ce" stroke-width="1.5"/>
+      </g>
+    </g>
+    <path id="bt3-pin" d="M0-12.9V-5.8" stroke="#fff3d4" stroke-width="2.9"/>
+    <g id="bt3-led">
+      <rect x="-4.2" y="-2.7" width="8.4" height="6.3" rx="1.5" fill="#64544a"/>
+      <rect x="-4.2" y="-3.3" width="8.4" height="6.3" rx="1.5" fill="#0f0b0b"/>
+      <rect x="-3.2" y="-2.2" width="6.4" height="4.4" rx=".8" fill="#763427"/>
+    </g>
+    <g id="bt3-lit">
+      <use xlink:href="#bt3-led"/>
+      <ellipse rx="15" ry="13" fill="url(#bt3-flare)"/>
+      <rect x="-3.8" y="-2.6" width="7.6" height="5.2" rx="1.5" fill="#ff4811"/>
+      <rect x="-3.1" y="-1.9" width="6.2" height="3.1" rx="1.3" fill="#ffc48b"/>
+    </g>
+    <g id="bt3-ivory">
+      <path d="M0 0H15.2V53L13 58.5H0Q-2.5 58.5-2.2 56L0 51Z" fill="url(#bt3-lip)"/>
+      <rect width="15.2" height="53.5" rx="1.9" fill="url(#bt3-key)" stroke="#5d504a" stroke-width=".6"/>
+      <path d="M.6 36v15q0 1.6 1.9 1.6H13" stroke="#fffbeb" stroke-width="1.2"/>
+    </g>
+    <g id="bt3-ebony">
+      <path d="M-6 2h13v30l-4 9H-10z" fill="#302929" opacity=".42"/>
+      <path d="M-4.7-3H5.5v31L1.8 36H-7v-4z" fill="#0c0a0c"/>
+      <path d="M-7 32.5-4-1h9L1.6 36h-7q-2 0-1.4-3.5Z" fill="url(#bt3-dark)"/>
+      <rect x="-4.4" y="-4" width="10" height="33" rx="1.6" fill="url(#bt3-black)" stroke="#100f11" stroke-width=".8"/>
+      <path d="M-3.5-2V27H4" stroke="#c3afa2" stroke-opacity=".55" stroke-width="1.1"/>
+      <path d="M-1 27.1h4" stroke="#fff3e0" stroke-opacity=".66" stroke-width=".9"/>
+    </g>
+    <g id="bt3-oct">
+      <use xlink:href="#bt3-ivory"/><use xlink:href="#bt3-ivory" x="16.5"/><use xlink:href="#bt3-ivory" x="33"/><use xlink:href="#bt3-ivory" x="49.5"/><use xlink:href="#bt3-ivory" x="66"/><use xlink:href="#bt3-ivory" x="82.5"/><use xlink:href="#bt3-ivory" x="99"/>
+      <use xlink:href="#bt3-ebony" x="17"/><use xlink:href="#bt3-ebony" x="33.5"/><use xlink:href="#bt3-ebony" x="66.5"/><use xlink:href="#bt3-ebony" x="83"/><use xlink:href="#bt3-ebony" x="99.5"/>
+    </g>
+    <g id="bt3-btn">
+      <rect x="-1.5" y="2" width="17.5" height="16" rx="2.8" fill="#0b090d"/>
+      <rect y="-.8" width="17.5" height="15" rx="2.5" fill="url(#bt3-pot)" stroke="#76695d" stroke-width=".8"/>
+      <path d="M1 11.5V1.6q0-1.5 1.5-1.5H13" stroke="#feebce" stroke-opacity=".5" stroke-width=".75"/>
+    </g>
+    <path id="bt3-three" d="M1 0H11 M12 1V8 M1 9H11 M12 10V17 M1 18H11"/>
+    <path id="bt3-zero" d="M1 0H11 M12 1V8 M12 10V17 M1 18H11 M0 17V10 M0 8V1"/>
+    <g id="bt3-digits" transform="translate(31 101) skewX(-8)" stroke-linecap="butt">
+      <use xlink:href="#bt3-three"/><use xlink:href="#bt3-zero" x="17"/><use xlink:href="#bt3-three" x="34"/>
+    </g>
+    <path id="bt3-slots" d="M5 0h19 M4 3h19 M3 6h19 M2 9h19 M1 12h19 M0 15h19"/>
+    <path id="bt3-saw" d="M-4 172q10-2 14-13l9-35c3-10 5 33 11 31S47 124 54 100c4-17 8 49 15 46s11-8 22-63c5-25 5 73 16 67S126 70 132 56c10-25 6 85 16 79s14-29 22-66c5-27 7 28 11 21s10-48 18-61c8-12 5 86 13 84s12-17 22-55c7-23 4 20 8 20s12-22 15-37c3-12 8 68 18 57s10-22 16-43c6-17 6 56 13 53s18-59 24-62c7-3 12 76 20 77s18-41 22-39c7 3 6 70 13 70s13-49 18-40c4 6 2 64 10 57s10-23 14-23s4 30 18 20"/>
+  </defs>
+  <ellipse cx="227" cy="176" rx="211" ry="159" fill="url(#bt3-heat)" opacity=".55"/>
+  <g transform="translate(44 43)" opacity=".38"><rect width="350" height="280" fill="url(#bt3-grid)"/></g>
+  <g stroke="url(#bt3-trace)">
+    <use xlink:href="#bt3-saw" stroke-width="14" opacity=".045"/>
+    <use xlink:href="#bt3-saw" stroke-width="6.5" opacity=".13"/>
+    <use xlink:href="#bt3-saw" stroke-width="2.25"/>
+    <use xlink:href="#bt3-saw" transform="translate(-2 6)" opacity=".72"/>
+    <use xlink:href="#bt3-saw" transform="translate(-4 12)" opacity=".57"/>
+    <use xlink:href="#bt3-saw" transform="translate(-6 18)" opacity=".43"/>
+    <use xlink:href="#bt3-saw" transform="translate(-8 24)" opacity=".33"/>
+    <use xlink:href="#bt3-saw" transform="translate(-10 30)" opacity=".25"/>
+    <use xlink:href="#bt3-saw" transform="translate(-12 36)" opacity=".18"/>
+    <use xlink:href="#bt3-saw" transform="translate(-14 42)" opacity=".12"/>
+  </g>
+  <g transform="matrix(.96 -.3 .384 .78 13 164)">
+    <ellipse cx="149" cy="188" rx="188" ry="104" fill="url(#bt3-shade)" opacity=".84"/>
+    <!-- Lower shell, feet and edge reveal -->
+    <path d="M5 231h27l-4 9H8zM274 231h27l-4 9h-20z" fill="#100c0f"/>
+    <path d="M-1 6-14 37Q-15 41-15 47v183q0 7 8 7h328q7 0 11-7l13-31Z" fill="url(#bt3-dark)" stroke="#ff6d36" stroke-opacity=".35" stroke-width="1.2"/>
+    <path d="M-13 229q0 6 6 6h329q6 0 8-5l11-28H2Z" fill="#19161a"/>
+    <path d="M-1 7-13.5 38V226q0 8 8 8l12-32V3Z" fill="url(#bt3-wall)"/>
+    <path d="M-5 232H324q5 0 8-6l12-27-343-1-11 29q-1 5 5 5Z" fill="url(#bt3-lip)"/>
+    <path d="M-11 223q0 4 6 4h334M-10 224h337" stroke="#181419" stroke-width="1.4"/>
+    <path d="M-9 225.5q0 3 6 3H328" stroke="#d7ae91" stroke-opacity=".45" stroke-width=".8"/>
+    <path d="M-4 211q2 2 7 2h333" stroke="#251f21" stroke-width="1.8"/>
+    <path d="M-4 212q2 2 7 2h333" stroke="#fef0d2" stroke-opacity=".43" stroke-width=".85"/>
+    <path d="M-8 230 3 200M316 232l12-31M2 231l12-31" stroke="#2a2324" stroke-width="1.6"/>
+    <path d="M-6.5 230 4.5 200M317.5 231l12-30M3.3 231l12-30" stroke="#e8c1a8" stroke-opacity=".43" stroke-width="1.1"/>
+    <path d="M-12 30v184m6-195v184" stroke="#130f12" stroke-opacity=".6" stroke-width="1"/>
+    <g transform="matrix(.57 -1.42 0 .99 -12 64)">
+      <rect width="15" height="34" rx="3" fill="#211e20" stroke="#a78b7b" stroke-width="1.6"/>
+      <circle cx="7.5" cy="9" r="5.6" fill="#0d0b10" stroke="#746059" stroke-width="1.8"/>
+      <circle cx="7.5" cy="25" r="5.6" fill="#0d0b10" stroke="#746059" stroke-width="1.8"/>
+    </g>
+    <g transform="matrix(.5 -1.25 0 1 -11.5 128)" stroke="#160f12" stroke-width="2.8">
+      <use xlink:href="#bt3-slots"/><use xlink:href="#bt3-slots" y="20"/><use xlink:href="#bt3-slots" y="40"/>
+    </g>
+    <g transform="translate(14 217) skewX(-22)" stroke="#251e22" stroke-width="1.6">
+      <path d="M0 1h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16"/>
+      <path d="M0 4h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16m5 0h16" stroke-opacity=".55"/>
+    </g>
+    <!-- Die-cast face -->
+    <rect x="-2.7" y="6.8" width="346" height="202" rx="8" fill="#161519" stroke="#8d8073"/>
+    <rect x="-2.2" y="5.5" width="346" height="202" rx="8" fill="url(#bt3-lip)" stroke="#191619" stroke-width="1.3"/>
+    <rect width="346" height="202" rx="8" fill="url(#bt3-case)" stroke="url(#bt3-rim)" stroke-width="2.1"/>
+    <rect x="3.5" y="3.5" width="339" height="195" rx="5.8" fill="url(#bt3-top)" stroke="#f9ecdc" stroke-opacity=".85" stroke-width="1.4"/>
+    <rect x="4" y="4" width="338" height="194" rx="5.5" fill="url(#bt3-brush)"/>
+    <path d="M5 13q0-9 9-9h317" stroke="#fff1d2" stroke-width="1.7"/>
+    <path d="M14 198h316q12 0 12-10" stroke="#58453c" stroke-opacity=".8"/>
+    <use xlink:href="#bt3-screw" x="11.5" y="11.5"/><use xlink:href="#bt3-screw" x="334.5" y="11.5"/>
+    <use xlink:href="#bt3-screw" x="11.5" y="191.5"/><use xlink:href="#bt3-screw" x="334.5" y="191.5"/>
+    <path d="M20 14H325" stroke="#4b3932" stroke-width="2.5"/>
+    <path d="M20 14H136" stroke="#f44a1c" stroke-width="2.5"/>
+    <path d="M24 9H141" stroke="#fff8d8" stroke-opacity=".77"/>
+    <g transform="translate(169 9)" stroke-width="1.1" stroke="#6b5d54">
+      <path d="M0 0h17m4 0h17m4 0h17m4 0h17m4 0h17m4 0h17m4 0h17"/>
+    </g>
+    <!-- Oscillator, filter, envelope and output controls -->
+    <g transform="translate(30 50)">
+      <use xlink:href="#bt3-knob"/><use xlink:href="#bt3-pin" transform="translate(6.4 -16) rotate(-23)"/>
+      <use xlink:href="#bt3-res" x="47.5"/><use xlink:href="#bt3-pin" transform="translate(53.9 -16) rotate(65)" stroke="#411b11"/>
+      <use xlink:href="#bt3-knob" x="95"/><use xlink:href="#bt3-pin" transform="translate(101.4 -16) rotate(30)"/>
+      <use xlink:href="#bt3-knob" x="142.5"/><use xlink:href="#bt3-pin" transform="translate(148.9 -16) rotate(-66)"/>
+      <use xlink:href="#bt3-knob" x="190"/><use xlink:href="#bt3-pin" transform="translate(196.4 -16) rotate(-14)"/>
+      <use xlink:href="#bt3-knob" x="237.5"/><use xlink:href="#bt3-pin" transform="translate(243.9 -16) rotate(88)"/>
+      <use xlink:href="#bt3-knob" x="285"/><use xlink:href="#bt3-pin" transform="translate(291.4 -16) rotate(35)"/>
+    </g>
+    <g fill="#282125" font-family="Helvetica,Arial,sans-serif" font-size="7.3" letter-spacing=".56" font-weight="800" text-anchor="middle" transform="translate(30 78)">
+      <text>TUNE</text><text x="47.5">CUTOFF</text><text x="95">RES</text><text x="142.5">ENV</text><text x="190">DECAY</text><text x="237.5">ACCENT</text><text x="285">LEVEL</text>
+    </g>
+    <path d="M14 84H332" stroke="#594d47" stroke-width="1.1"/>
+    <path d="M14 84H110" stroke="#ff421b" stroke-width="2.5"/>
+    <!-- Step sequencer -->
+    <rect x="12" y="89" width="322" height="98" rx="4" fill="url(#bt3-panel)" stroke="#fff6e3" stroke-width="1.5"/>
+    <path d="M12.5 184V93q0-4 4-4H330" stroke="#1b1819" stroke-width="2.1"/>
+    <path d="M92 93V182" stroke="#908277" stroke-opacity=".68" stroke-width=".8"/>
+    <rect x="18" y="94" width="69" height="33" rx="3" fill="#615450"/>
+    <rect x="18" y="93" width="69" height="33" rx="3" fill="#100a0e"/>
+    <rect x="20" y="95" width="65" height="29" rx="2.3" fill="#2d0b0a"/>
+    <ellipse cx="53" cy="109" rx="33" ry="17" fill="url(#bt3-heat)" opacity=".52"/>
+    <use xlink:href="#bt3-digits" stroke="#f63712" stroke-width="5.9" opacity=".32"/>
+    <use xlink:href="#bt3-digits" stroke="#ff6436" stroke-width="3.2"/>
+    <use xlink:href="#bt3-digits" stroke="#ffd19a" stroke-width="1.45"/>
+    <path d="M21 109V96H82L58 100Z" fill="#ffe4d7" opacity=".1"/>
+    <g transform="translate(22 133)">
+      <use xlink:href="#bt3-btn"/><use xlink:href="#bt3-btn" x="22"/><use xlink:href="#bt3-btn" x="44"/>
+      <path d="M6 7h5m16 0h6m-3-3v6m20-6 6 3-6 3z" stroke="#ffead2" stroke-width="1.55"/>
+    </g>
+    <g transform="translate(21 157)">
+      <rect x="-1.7" y="3.5" width="30.6" height="21" rx="3" fill="#5f190f"/>
+      <rect width="30.6" height="20.5" rx="3" fill="url(#bt3-hot)" stroke="#ff945f" stroke-width="1"/>
+      <path d="M12 5l8 5-8 5z" fill="#251516"/>
+      <rect x="32" y="3.5" width="30.6" height="21" rx="3" fill="#151318"/>
+      <rect x="34" width="30.6" height="20.5" rx="3" fill="url(#bt3-pot)" stroke="#70625a"/>
+      <path d="M45 6h8v8h-8z" fill="#fff1d2"/>
+    </g>
+    <g transform="translate(104 102)">
+      <use xlink:href="#bt3-lit"/><use xlink:href="#bt3-led" x="14.5"/><use xlink:href="#bt3-led" x="29"/><use xlink:href="#bt3-lit" x="43.5"/>
+      <use xlink:href="#bt3-lit" x="58"/><use xlink:href="#bt3-led" x="72.5"/><use xlink:href="#bt3-lit" x="87"/><use xlink:href="#bt3-led" x="101.5"/>
+      <use xlink:href="#bt3-lit" x="116"/><use xlink:href="#bt3-led" x="130.5"/><use xlink:href="#bt3-led" x="145"/><use xlink:href="#bt3-lit" x="159.5"/>
+      <use xlink:href="#bt3-lit" x="174"/><use xlink:href="#bt3-led" x="188.5"/><use xlink:href="#bt3-led" x="203"/><use xlink:href="#bt3-lit" x="217.5"/>
+      <path d="M-4 8h52m6 0h52m6 0h52m6 0h52" stroke="#baa99c" stroke-width="1.1"/>
+      <path d="M-4 8h52" stroke="#ff6332" stroke-width="1.8"/>
+    </g>
+    <!-- Raised keybed -->
+    <rect x="95.5" y="114" width="235" height="68" rx="2.5" fill="#0a090c" stroke="#857268" stroke-width=".9"/>
+    <use xlink:href="#bt3-oct" x="99" y="119"/><use xlink:href="#bt3-oct" x="214.5" y="119"/>
+    <path d="M99 181H327" stroke="#564843" stroke-width="1.5"/>
+    <path d="M23 192H324" stroke="#fff6e6" stroke-width=".87"/>
+    <path d="M23 191H324" stroke="#85766c" stroke-width="1.1"/>
+  </g>
+</svg>

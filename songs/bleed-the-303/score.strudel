@@ -1,0 +1,194 @@
+// Bleed the 303 • A Strudel / SuperSonic study of Akona & Nick Slater
+// One cycle = one bar. Edit a patch by Shift-clicking a note in the track view.
+const bpm = 145
+setcpm(bpm / 4)
+
+// Rhythm section. The kick sends a second envelope to the sidechain bus.
+// .hpf(110) takes the bottom out of the kick before the break.
+const boot = note("g1*4").s("arkick").gain(.79).shape(1.09).sustain(.86)
+// The opening and drop share the same pulse and tone. Each has its own live patch.
+const lowPulse = notes => notes.lpf(781)
+  .velocity("[1 .56 1 .846]*4").shape(.97).clip(1.067).gain(.501).room(.22)
+const rollNotes = lowPulse(note("[~ g1 g1 g1]*4"))
+const throb = rollNotes.s("arroll")
+const rumble = rollNotes.s("arbase")
+const offbeat = s("[~ arhat]*4").decay(.159).lpf(6560).pan(.56).gain(.494)
+const tick = s("[~ ~ ~ arhat]*4").decay(.054).lpf(8630).pan(.32).gain(.185)
+const hiss = s("arhat*16").velocity("[.59 .33 .81 .67]*4")
+  .decay(.037).lpf(9340).pan(sine.range(.32,.68).fast(3)).gain(.186)
+const drumKit = stack(boot,rumble,offbeat,tick,hiss)
+const air = s("arsky").lpf(7310).attack(.004).clip(.12).release(1.47).room(.41).gain(.22)
+const crash = s("arimpact").gain(.315).room(.36)
+const lift = bars => s("arsky").slow(bars).attack(240/bpm*bars-.12)
+  .lpf(6820).clip(.99).release(.09).gain(.287).room(.15)
+
+const breath = note("~ ~ ~ [~ [g3,d4,g4]]").s("archoir")
+  .lpf(2870).attack(.08).clip(.86).release(.32).room(.61).gain(.153)
+// The later drop has its own lead voice.
+const cellB = note("g2 g2 g2 g2  g2 ab3 ab2 g2  g2 g2 g3 ab2  g2 g2 g3 g2")
+  .s("aracid").clip("1 .91 .94 1.06 1.04 1.085 1 .88 .97 .88 1 .96 .9 .89 .96 1.09")
+  .shape("1 .53 .86 .39 .59 1.04 .57 .64 1 .37 .97 .71 .95 .4 1.06 .69")
+  .penv("0 0 0 0 0 -5 7 1 0 0 -2 5 1 0 -5 7")
+  .velocity("1 .93 .97 .83 .88 1.09 .78 .91 1 .83 .96 .91 .87 .91 1 .96").gain(.373).room(.11)
+const halfKit = stack(boot,rumble,offbeat,tick)
+
+// The metal hit falls on the second offbeat. Two short replies follow beat three.
+// The offbeat pulses have a short attack above a low rolling bass.
+const punch = boot.shape(.13).gain(.762)
+const ping = note("~ ~ ~ ~  ~ ~ g4 ~  ~ ~ ~ ~  ~ ~ ~ ~")
+  .s("arclank").gain(.192).lpf(8010).room(.22)
+const bites = note("~ ~ ~ ~  ~ ~ ~ ~  ~ g2 ~ g2  ~ ~ ~ ~")
+  .s("arreply").lpf(780).clip(1.198).velocity("1@9 1.23 1@6").room(.145).gain(.378)
+const spark = note("g2 g2 g2 g2  ~ ~ ~ ~  ~ ~ ~ ~  ~ ~ ~ ~")
+  .s("arcoil").lpf("383 468 579 697 ~@12").shape(.58).sustain(.62)
+  .velocity(".53 .7 .83 1 ~@12").clip(1.04).room(.16).gain(.394)
+const inhale = note("~ ~ ~ g3").s("arinhale").gain(.53).room(.24).early(.046875).clip(1.1875)
+const stopKick = note("g1 g1 g1 ~").s("arkick").gain(.762).shape(.13).sustain(.86)
+const stopLow = lowPulse(note("[~ g1 g1 g1] [~ g1 g1 g1] [~ g1 g1 ~] ~")).s("arroll")
+const light = stack(punch,throb,bites)
+const reverseBar = stack(stopKick,stopLow,bites,inhale)
+const barOne = stack(light,spark,ping)
+const barTwo = stack(light,ping)
+const ride = s("[~ arhat]*4").decay(.139).lpf(5450).shape(1).pan(.52).gain(.527).room(.125)
+// G1 catches the end of alternating bars through a much lower filter.
+const fillA = note("~@7 g1 ~@6 g1 g1").s("archug").lpf("340 532").room(.2).gain(.174)
+const fillB = note("~@14 g1 g1").s("archug").lpf(624).room(.21).gain(.15)
+const bassFills = arrange([1,fillA],[1,silence],[1,fillB],[1,silence])
+const intro = stack(bassFills,arrange(
+  [1,barOne],[1,barTwo],[1,light],[1,reverseBar],
+  [1,stack(barOne,ride,air)],[1,stack(barTwo,ride)],
+  [1,stack(light,ride)],[1,stack(reverseBar,ride)]
+))
+
+// The low filter line arrives underneath the old rhythm.
+// Each step has its own cutoff, accent, slide and envelope depth.
+const loopA = note("g2 g2 g2 g2  g2 ab3 ab2 g2  g2 g2 g3 ab2  g2 g2 g3 g2")
+  .s("arcoil").clip("1.04 1.2 .99 1.01  1.03 1.18 1.18 1.01  1.02 1.16 1.01 .99  1.01 .99 1.01 1.18")
+  .penv("0 0 0 0  0 -2 1 1  0 0 -1 1  1 0 -1 2")
+  .shape(".86 1.1 .91 .54  .57 .72 1.17 .92 .96 .63 .98 .46  .88 .49 .94 1.13")
+  .sustain(".57 1.36 1.08 .71  .65 1 1.16 1.12  .69 .5 1 .71  .64 .91 .95 1.2")
+  .velocity(".69 .95 .93 1  .73 .91 1.25 .95  .69 .865 .835 1.05  .67 .65 .84 .98")
+  .decay(".04 .06 .14 1  .9 .69 .06 .12  .07 .89 .04 1  .04 .13 .05 .1")
+  .gain(.512).room(.059)
+// Grow the differences between the steps in the second half of the sweep.
+const turn = (hz,i) => {
+  const depth = Math.min(1, Math.max(0, (i-3)/5))
+  const even = pure(hz).mul("1 1 1 1  1 .89 1 1  1 1 .92 1  1 1 .91 1")
+  const peaks = pure(hz).mul("1.07 .91 .755 .636  .621 .645 .904 .745  1.188 .606 1.24 .646  1.21 1.55 1.24 .899")
+  return loopA.lpf(even.mul(1-depth).add(peaks.mul(depth)))
+    .decay(pure(depth).mul(".04 .03 .16 1  .98 1 .06 .18  .09 1 .06 1  .08 .04 .06 .06"))
+}
+const punched = stack(punch,throb,ride,tick)
+const thinBeat = stack(punch.hpf(81),throb.hpf(80).gain(.589),ride,tick)
+const openUp = stack(
+  arrange([7,punched],[1,thinBeat]),
+  arrange([1,stack(air,ping,spark.gain(.21))],[1,ping],[2,silence],[2,ping],[2,silence]),
+  bites,bassFills,
+  arrange(...[450,510,567,624,694,758,840,903]
+    .map((hz,i) => [1,loopA.lpf(hz).sustain(.61).decay(.158)
+      .velocity("[.87 1 1.05 1.13]*4").gain([.151,.214,.319,.389,.476,.5,.534,.552][i])]))
+)
+const burn = stack(
+  arrange([12,punched],[4,stack(thinBeat,lift(4).gain(.62),s("arhat*16").shape(.28).gain(.286).lpf(8240).decay(.076))]),
+  hiss.gain(.47).shape(.395).lpf(6810).decay(.054),
+  arrange(...[952,989,1034,1076,1108,1146,1185,1208,1230,1256,1293,1320,1352,1386,1425,1490]
+    .map((hz,i) => [1,turn(hz,i)])),
+  stack(air,crash).slow(8)
+)
+
+// Break. Put an original, breathy spoken phrase in the large space left
+// by the kick. Buffers 40–42 are triggered with .n(0), .n(1) and .n(2).
+const talk = which => s("arvoice").n(which).speed(1.025).gain(.175).room(.56)
+const drone = note("<g1@2 eb1@2 f1@2 c1@2>").s("arhold")
+  .attack(.092).lpf(264).gain(.107).clip(.94).release(.37)
+const cold = note("[g4,d5]").s("arveil").slow(4).room(.94)
+  .attack(.99).gain(.072).release(1.25).lpf(1430)
+const endHit = stack(
+  note("g2 ~ ~ ~  ~@12").s("arbite").lpf(2040).gain(.42).room(1.05),
+  s("arimpact").gain(.282).room(.88),
+  note("[g3,d4,g4] ~ ~ ~").s("arstack").lpf(1740).room(.81).gain(.108)
+)
+const gaps = arrange([1,endHit],[3,silence],[1,talk(0)],[1,silence],[1,talk(1)],[1,silence])
+
+// Rising offbeats over a fixed G. The answering choir articulates a different
+// rhythm in every other bar. Turn up Unison and Detune for a wider sound.
+const steps = note("g3 a3 g3 bb3 g3 c4 g3 d4").s("arstack")
+  .clip(.51).attack(.006).release(.078).room(.64).spread(1.48)
+  .velocity("[1 .83]*4").gain(.138)
+const highSteps = note("~ a4 ~ bb4 ~ c5 ~ d5").s("arstack").gain(.117)
+  .clip(.595).attack(.009).release(.079).room(.38).spread(1.34)
+const choir = note("<[g3 ~ g3 ~ g3 ~ ~ ~] [~ ~ ~ g3 g3 ~ g3 ~]>")
+  .s("archoir").gain(.24).clip(.735).attack(.017).release(.078).room(.83)
+const harmony = note("<[[g4,d5] ~ [g4,d5] ~ [g4,d5] ~ ~ ~] [~ ~ ~ g4 [g4,d5] ~ [g4,d5] ~]>")
+  .s("archoir").gain(.127).clip(.61).attack(.024).release(.137).room(.71)
+const distant = stack(cold,drone,gaps,
+  note("g3").s("archoir").gain(.083).slow(8).clip(.88).lpf(840)
+    .attack(1.43).release(1.73).room(1.06),
+  arrange([4,silence],[4,stack(steps.lpf(saw.range(270,712).slow(4)).gain(.061),
+    choir.lpf(670).gain(.053))]))
+const chant = stack(drone,cold,
+  steps.lpf(saw.range(760,3600).slow(8)),highSteps.lpf(saw.range(410,2400).slow(8)).gain(.087),
+  choir.lpf(saw.range(911,3190).slow(8)),harmony.lpf(1580).gain(.083))
+const hidden = arrange([3,silence],[1,talk(2).speed(.79).room(.96).gain(.054)],[4,silence])
+const anthem = stack(drone, cold, hidden, steps.lpf(5380), highSteps.lpf(5440),
+  choir.lpf(4650),harmony.lpf(5350))
+const rattle = s("arsnap*8").lpf(4710).gain(.209).room(.22).velocity("[1 .57]*4")
+const roll = arrange([4,rattle],[2,rattle.fast(2).lpf(6420).gain(.211)],
+  [1,rattle.fast(2).lpf(8450).gain(.28)],[1,rattle.fast(4).lpf(9920).gain(.274)])
+const fanfare = stack(anthem,roll,offbeat.gain(.393),hiss, lift(8),
+  s("~ arsnap ~ arsnap").gain(.316).room(.38))
+const openingHit = stack(note("[g3,d4,g4,d5] ~ ~ ~").s("arstack")
+  .room(.89).spread(1.52).lpf(3420).gain(.154),air.gain(.085))
+const submerged = stack(steps.lpf(483).gain(.048),choir.lpf(652).gain(.064),cold.gain(.041))
+const choirSection = arrange([8,distant],[8,chant],[8,anthem],[8,fanfare])
+
+// No kick under this build. Open the cutoff for fifteen bars, sweep up
+// from the bass, then leave exactly one bar for an exposed spoken line.
+const climbs = [278,340,394,489,580,687,779,934,1095,1275,1490,1680,1920,2160,2410]
+const sweep = arrange(...climbs.map((hz,i) => [1,cellB.lpf(hz)
+  .room(.26-i*.011).gain(.04 + .028*i - .015*Math.max(i-8,0))]))
+const rising = note("g1").s("arrise").slow(7).gain(.208).lpf(1280)
+const build = stack(
+  sweep,
+  arrange([8,stack(
+    note("g1").s("arhold").slow(8).lpf(182).gain(.051).attack(.39).clip(.62).release(3.21),
+    note("g2").s("arhold").slow(8).lpf(228).gain(.097).attack(9.76).clip(.91).release(1.59)
+  )],[7,silence]),
+  arrange([1,stack(openingHit,submerged)],[3,submerged],[11,silence]),
+  arrange([8,silence],[7,stack(lift(7).gain(.79),rising)]),
+  arrange([11,silence],[2,rattle.fast(2).gain(.093)],[1,rattle.fast(2).gain(.19)],
+    [1,rattle.fast(4).gain(.315)])
+)
+const lastWord = talk(0).gain(.153).room(.21)
+
+// Reset the resonance on the first beat of the drop. Keep the two high
+// octave slides in the loop, opening the hats four bars later.
+const dropFilters = [531,586,668,777,959,1250,1480,1670,808,1020,1360,1690,1840,2010,2110,2110]
+const echo303 = note("~ ~ ~ ab3  ~ ~ g3 ~  ~ ~ ~ g2  ~ ~ ~ ~")
+  .s("arbite").lpf(1350).gain(.187).pan(".63 .32 .57 .34").room(.19)
+const corner = stack(note("g1 g1 ~ ~").s("arkick").gain(.79),
+  note("~ ~ g1 g1").s("arkick").hpf(110).gain(.76),
+  lowPulse(note("[~ ~ g1 g1] [~ ~ g1 g1] ~ ~")).s("arbase"),offbeat,tick,hiss,breath)
+const acidDrop = stack(
+  arrange(...dropFilters.map(hz => [1,cellB.lpf(hz)])),
+  arrange([4,stack(boot,rumble)],[4,halfKit],[7,drumKit],[1,corner]),
+  arrange([4,silence],[1,crash],[2,silence],[1,s("~ ~ ~ [arhat*4]").gain(.4)],
+    [6,echo303],[2,stack(echo303,lift(2).gain(.153))])
+)
+const highpass = (hz,cut) => stack(boot.hpf(cut).gain(.76),offbeat,tick,hiss,
+  cellB.lpf(hz).room(.075),echo303.lpf(hz))
+const lastBars = stack(
+  arrange([12,stack(drumKit,cellB.lpf(saw.range(801,1840).slow(12)),echo303)],
+    [1,highpass(1710,102)],[1,highpass(1920,106)],[1,highpass(2080,109)],[1,highpass(2240,110)]),
+  arrange([1,crash],[7,silence],[1,air],[3,silence],[4,lift(4)]),
+  arrange([12,note("~ ~ ~ ~  ~ g3 ~ ~  ~ ~ ~ ~  ~ g4 ~ ~").s("archoir")
+    .clip(1.09).lpf(2070).release(.084).room(.33).gain(.112)],[4,silence])
+)
+const song = arrange(
+  [8,intro],[8,openUp],[16,burn],
+  [32,choirSection],[15,build],[1,lastWord],
+  [16,acidDrop],[16,lastBars]
+)
+// One beat before bar 1, for the reverse shimmer. The grid follows it.
+const prelude = s("arsky").n(1).lpf(998).attack(58/bpm).clip(.244).release(.006).room(.09).gain(.334)
+arrange([.25,prelude],[112,song]).ribbon(0,112.25)
