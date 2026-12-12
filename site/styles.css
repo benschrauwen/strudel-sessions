@@ -159,3 +159,5 @@ dialog strong {color:#fff;font-weight:600}
   *,*::before,*::after {transition:none!important}
   .studio:hover img {transform:none}
 }
+.player[data-state="starting"] #artist {color:var(--green)}
+.player[data-state="playing"] #artist::before {content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);vertical-align:middle;margin:0 6px 2px 0}
