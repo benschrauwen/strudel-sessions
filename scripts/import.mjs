@@ -11,7 +11,7 @@ const { values, positionals } = parseArgs({
 })
 const folder = resolve(values.from)
 process.chdir(join(import.meta.dirname, '..'))
-const selected = positionals.length ? positionals : Object.keys(songs)
+const selected = positionals.length ? positionals : Object.keys(songs).filter(slug => songs[slug])
 mkdirSync('vendor', { recursive: true })
 
 // Some pages use slightly different engines. Only share byte-identical files.
@@ -24,6 +24,7 @@ function vendor(name, text) {
 
 for (const slug of selected) {
   if (!Object.hasOwn(songs, slug)) throw Error('Unknown song ' + slug)
+  if (!songs[slug]) throw Error('Edit the native studio directly in songs/' + slug)
   const base = join(folder, songs[slug])
   let page = readFileSync(base + '.html', 'utf8')
   function extract(pattern, replacement) {

@@ -79,4 +79,4 @@ for (const slug of Object.keys(songs)) {
   assert(home.includes('src="./' + slug + '/art.svg"'), 'Missing cover for ' + slug)
   await checkStudio(slug)
 }
-console.log('Verified the homepage, four studio routes, live synths and playback assets.')
+console.log(`Verified the homepage, ${Object.keys(songs).length} studio routes, live synths and playback assets.`)

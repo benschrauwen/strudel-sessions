@@ -38,6 +38,22 @@ export async function testSession(slug, compiled, duration, notes) {
       assert.equal(event[0], start)
       assert.equal(event[2], voice)
     }
+    if (slug === 'feeling-good') {
+      assert.equal(duration, 203)
+      assert.equal(score.pickup, score.bar / 2)
+      // The midpoint impact in the second build must leave room for the pulse.
+      const downbeat = bar => Number((score.pickup + bar * score.bar).toFixed(6))
+      const starts = voice => notes.filter(row => row[1] === voice).map(row => row[0])
+      const kicks = starts('fgkick')
+      assert.equal(kicks[0], downbeat(33))
+      assert.equal(kicks.find(t => t >= downbeat(49)), downbeat(87))
+      assert(starts('fghit').includes(downbeat(79)))
+      assert(starts('fgpulse').includes(downbeat(79)))
+      assert(seek)
+      worker.postMessage(4)
+      const [reply] = await receive()
+      assert(reply.held.some(e => e[2] === 'fgvoice'), 'Seek lost the sustained lead')
+    }
     if (slug === 'les-grandes-marches') {
       assert(seek)
       const start = score.events.find(e => e[2] === 'mstring')[0] + .1

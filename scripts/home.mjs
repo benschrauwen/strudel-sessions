@@ -4,7 +4,7 @@ import { songs } from './songs.mjs'
 // Reuse each studio's artwork and timeline in the player.
 export function buildHome() {
   // The 303 adapter includes the speech buffer support used by that score
-  // and can play all four arrangements on one unlocked AudioContext.
+  // and can play every arrangement on one unlocked AudioContext.
   const { engine } = JSON.parse(readFileSync('songs/bleed-the-303/runtime.json', 'utf8'))
   let total = 0
   const tracks = Object.keys(songs).map((slug, index) => {
