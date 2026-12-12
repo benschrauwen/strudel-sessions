@@ -68,6 +68,7 @@
     shown.fill(null)
     changes = []
     lead = null
+    fill.style.transform = ''
     refresh()
   }
   // The place in the song of the clip that started last.
@@ -195,6 +196,11 @@
 
   const panel = make('div', 'ss')
   panel.style.setProperty('--ss-lanes', tracks.length)
+  // Progress through the current bar. Waiting clips start when it is full.
+  const beats = make('div', 'ss-beats'), fill = make('i')
+  beats.setAttribute('aria-hidden', 'true')
+  beats.title = 'Progress through the current bar. Waiting clips start when it is full.'
+  beats.append(fill)
   const head = make('div', 'ss-row ss-head'), body = make('div', 'ss-body'), foot = make('div', 'ss-row ss-foot')
   head.append(make('span', '', 'Bar'))
   foot.append(make('span', '', 'Stop'))
@@ -209,7 +215,7 @@
     foot.append(button)
     return button
   })
-  panel.append(head, body, foot)
+  panel.append(beats, head, body, foot)
   rack.before(panel)
 
   // The section buttons of the song hold the first bar and the name.
@@ -312,7 +318,8 @@
   // of "Bars per clip" can be shorter or longer than its cell.
   const lines = tracks.map(() => make('i', 'ss-line'))
   function moveLines() {
-    const now = clock()
+    const now = clock(), through = (now - nextAt) / song.bar
+    fill.style.transform = 'scaleX(' + (through - Math.floor(through)).toFixed(4) + ')'
     lines.forEach((line, lane) => {
       const clip = shown[lane]
       if (!clip) return
